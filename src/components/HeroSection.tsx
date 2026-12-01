@@ -842,15 +842,44 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
       return () => ctx.revert();
     });
 
-    // Mobile & Tablet: Lightweight non-pinned scrub parallax + reveal
+    // Mobile & Tablet: Lightweight non-pinned scrub parallax + progress + reveal
     mm.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
+        if (progressBarRef.current) {
+          gsap.fromTo(
+            progressBarRef.current,
+            { scaleX: 0.12 },
+            {
+              scaleX: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: sectionRef.current,
+                start: 'top top',
+                end: 'bottom 55%',
+                scrub: 0.5,
+                onUpdate: (self) => {
+                  if (manualOverrideRef.current) return;
+                  const p = self.progress;
+                  const nextAct = p < 0.34 ? 0 : p < 0.68 ? 1 : 2;
+                  if (nextAct !== activeActRef.current) {
+                    const prevAct = activeActRef.current;
+                    activeActRef.current = nextAct;
+                    setActiveActIdx(nextAct);
+                    setSlideDir(nextAct > prevAct ? 1 : -1);
+                    setSlideIdx(HERO_STAGE_ACTS[nextAct].slideIndex);
+                  }
+                },
+              },
+            }
+          );
+        }
+
         if (balloonPinkRef.current) {
           gsap.fromTo(
             balloonPinkRef.current,
-            { y: 14, rotation: -4 },
+            { y: 12, rotation: -4 },
             {
-              y: -26,
+              y: -22,
               rotation: 6,
               ease: 'none',
               scrollTrigger: {
@@ -866,10 +895,28 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
         if (balloonBlueRef.current) {
           gsap.fromTo(
             balloonBlueRef.current,
-            { y: 20, rotation: 5 },
+            { y: 16, rotation: 5 },
             {
-              y: -30,
+              y: -24,
               rotation: -5,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: sectionRef.current,
+                start: 'top top',
+                end: 'bottom top',
+                scrub: 0.6,
+              },
+            }
+          );
+        }
+
+        if (balloonMiniRef.current) {
+          gsap.fromTo(
+            balloonMiniRef.current,
+            { y: 10, rotation: 3 },
+            {
+              y: -20,
+              rotation: -6,
               ease: 'none',
               scrollTrigger: {
                 trigger: sectionRef.current,
@@ -884,10 +931,28 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
         if (kidConfettiLeftRef.current) {
           gsap.fromTo(
             kidConfettiLeftRef.current,
-            { y: 14, rotation: -4 },
+            { y: 10, rotation: -3 },
             {
-              y: -18,
-              rotation: 4,
+              y: -14,
+              rotation: 3,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: sectionRef.current,
+                start: 'top top',
+                end: 'bottom top',
+                scrub: 0.6,
+              },
+            }
+          );
+        }
+
+        if (kidConfettiTopRef.current) {
+          gsap.fromTo(
+            kidConfettiTopRef.current,
+            { y: 8, rotation: 2 },
+            {
+              y: -14,
+              rotation: -3,
               ease: 'none',
               scrollTrigger: {
                 trigger: sectionRef.current,
@@ -902,10 +967,28 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
         if (confettiBurstLeftRef.current) {
           gsap.fromTo(
             confettiBurstLeftRef.current,
-            { y: 16, rotation: -10 },
+            { y: 12, rotation: -8 },
             {
-              y: -28,
-              rotation: 18,
+              y: -24,
+              rotation: 14,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: sectionRef.current,
+                start: 'top top',
+                end: 'bottom top',
+                scrub: 0.6,
+              },
+            }
+          );
+        }
+
+        if (confettiBurstRightRef.current) {
+          gsap.fromTo(
+            confettiBurstRightRef.current,
+            { y: 12, rotation: 8 },
+            {
+              y: -26,
+              rotation: -16,
               ease: 'none',
               scrollTrigger: {
                 trigger: sectionRef.current,
@@ -920,9 +1003,9 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
         if (heroParallaxRef.current) {
           gsap.fromTo(
             heroParallaxRef.current,
-            { yPercent: -3 },
+            { yPercent: -2.5 },
             {
-              yPercent: 3,
+              yPercent: 2.5,
               ease: 'none',
               scrollTrigger: {
                 trigger: sectionRef.current,
@@ -935,15 +1018,15 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
         }
 
         gsap.from('[data-gsap="hero-stat"]', {
-          y: 16,
-          opacity: 0,
-          duration: 0.55,
+          y: 12,
+          opacity: 0.25,
+          duration: 0.5,
           stagger: 0.08,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: '[data-gsap="hero-stats"]',
-            start: 'top 92%',
+            start: 'top 96%',
             once: true,
           },
         });
@@ -1116,7 +1199,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
 
             {/* Right Layered Party Stage */}
             <div
-              className="lg:col-span-6 relative"
+              className="lg:col-span-6 relative mt-14 sm:mt-16 lg:mt-0"
               onMouseEnter={() => setIsCarouselPaused(true)}
               onMouseLeave={() => setIsCarouselPaused(false)}
               onFocusCapture={() => setIsCarouselPaused(true)}
@@ -1126,80 +1209,91 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
               <div
                 ref={balloonPinkRef}
                 aria-hidden="true"
-                className="pointer-events-none hidden sm:block absolute -top-5 -left-4 z-20 will-change-transform"
+                className="pointer-events-none block absolute -top-3 left-1 sm:-top-5 sm:-left-4 z-20 will-change-transform"
               >
-                <svg width="54" height="78" viewBox="0 0 54 78" fill="none">
-                  <ellipse cx="27" cy="25" rx="20" ry="23" fill="#f58fc0" fillOpacity="0.92" />
-                  <ellipse cx="20" cy="18" rx="5.5" ry="9" transform="rotate(-18 20 18)" fill="#fffbfa" fillOpacity="0.45" />
-                  <path d="M24 47L30 47L27 51Z" fill="#f26b9e" />
-                  <path d="M27 51C25 58 31 64 26 76" stroke="#f26b9e" strokeWidth="1.5" strokeLinecap="round" strokeOpacity="0.55" />
-                </svg>
+                <div className="scale-[0.7] sm:scale-100 origin-top-left">
+                  <svg width="54" height="78" viewBox="0 0 54 78" fill="none">
+                    <ellipse cx="27" cy="25" rx="20" ry="23" fill="#f58fc0" fillOpacity="0.92" />
+                    <ellipse cx="20" cy="18" rx="5.5" ry="9" transform="rotate(-18 20 18)" fill="#fffbfa" fillOpacity="0.45" />
+                    <path d="M24 47L30 47L27 51Z" fill="#f26b9e" />
+                    <path d="M27 51C25 58 31 64 26 76" stroke="#f26b9e" strokeWidth="1.5" strokeLinecap="round" strokeOpacity="0.55" />
+                  </svg>
+                </div>
               </div>
 
               <div
                 ref={balloonBlueRef}
                 aria-hidden="true"
-                className="pointer-events-none hidden sm:block absolute -bottom-6 -right-3 z-20 will-change-transform"
+                className="pointer-events-none block absolute -bottom-6 right-28 sm:-bottom-6 sm:-right-3 z-20 will-change-transform"
               >
-                <svg width="50" height="74" viewBox="0 0 50 74" fill="none">
-                  <ellipse cx="25" cy="23" rx="18" ry="21" fill="#6ec6e3" fillOpacity="0.92" />
-                  <ellipse cx="19" cy="17" rx="5" ry="8" transform="rotate(-18 19 17)" fill="#fffbfa" fillOpacity="0.45" />
-                  <path d="M22 43L28 43L25 47Z" fill="#46a9cc" />
-                  <path d="M25 47C27 54 21 62 25 72" stroke="#46a9cc" strokeWidth="1.5" strokeLinecap="round" strokeOpacity="0.55" />
-                </svg>
+                <div className="scale-[0.68] sm:scale-100 origin-bottom-right">
+                  <svg width="50" height="74" viewBox="0 0 50 74" fill="none">
+                    <ellipse cx="25" cy="23" rx="18" ry="21" fill="#6ec6e3" fillOpacity="0.92" />
+                    <ellipse cx="19" cy="17" rx="5" ry="8" transform="rotate(-18 19 17)" fill="#fffbfa" fillOpacity="0.45" />
+                    <path d="M22 43L28 43L25 47Z" fill="#46a9cc" />
+                    <path d="M25 47C27 54 21 62 25 72" stroke="#46a9cc" strokeWidth="1.5" strokeLinecap="round" strokeOpacity="0.55" />
+                  </svg>
+                </div>
               </div>
 
               <div
                 ref={balloonMiniRef}
                 aria-hidden="true"
-                className="pointer-events-none hidden md:block absolute top-14 -right-5 z-20 will-change-transform"
+                className="pointer-events-none block absolute top-16 right-0 sm:top-14 sm:-right-5 z-20 will-change-transform"
               >
-                <svg width="36" height="54" viewBox="0 0 36 54" fill="none">
-                  <ellipse cx="18" cy="17" rx="13" ry="15" fill="#ffe6f0" stroke="#f58fc0" strokeWidth="1.5" />
-                  <ellipse cx="14" cy="12" rx="3.5" ry="5.5" transform="rotate(-18 14 12)" fill="#fffbfa" fillOpacity="0.8" />
-                  <path d="M18 32C16 38 20 44 17 52" stroke="#f58fc0" strokeWidth="1.2" strokeLinecap="round" strokeOpacity="0.65" />
-                </svg>
+                <div className="scale-[0.72] md:scale-100 origin-right">
+                  <svg width="36" height="54" viewBox="0 0 36 54" fill="none">
+                    <ellipse cx="18" cy="17" rx="13" ry="15" fill="#ffe6f0" stroke="#f58fc0" strokeWidth="1.5" />
+                    <ellipse cx="14" cy="12" rx="3.5" ry="5.5" transform="rotate(-18 14 12)" fill="#fffbfa" fillOpacity="0.8" />
+                    <path d="M18 32C16 38 20 44 17 52" stroke="#f58fc0" strokeWidth="1.2" strokeLinecap="round" strokeOpacity="0.65" />
+                  </svg>
+                </div>
               </div>
 
               {/* Confetti Bursts & Party Streamers */}
               <div
                 ref={confettiBurstLeftRef}
                 aria-hidden="true"
-                className="pointer-events-none hidden sm:block absolute bottom-16 -left-10 z-20 will-change-transform"
+                className="pointer-events-none block absolute top-24 -left-1 sm:top-auto sm:bottom-16 sm:-left-10 z-20 will-change-transform"
               >
-                <svg width="68" height="72" viewBox="0 0 68 72" fill="none">
-                  <rect x="8" y="22" width="8" height="5" rx="2" transform="rotate(-24 8 22)" fill="#f58fc0" />
-                  <rect x="34" y="8" width="9" height="5" rx="2" transform="rotate(18 34 8)" fill="#6ec6e3" />
-                  <circle cx="22" cy="12" r="3.5" fill="#fbbf24" />
-                  <circle cx="52" cy="24" r="3" fill="#f26b9e" />
-                  <path d="M14 48C18 40 28 42 30 34" stroke="#6ec6e3" strokeWidth="2.4" strokeLinecap="round" />
-                  <path d="M40 56C44 48 52 50 56 40" stroke="#f58fc0" strokeWidth="2.4" strokeLinecap="round" />
-                  <polygon points="48,10 51,16 57,17 52,21 53,27 48,24 43,27 44,21 39,17 45,16" fill="#fbbf24" />
-                </svg>
+                <div className="scale-[0.7] sm:scale-100 origin-left">
+                  <svg width="68" height="72" viewBox="0 0 68 72" fill="none">
+                    <rect x="8" y="22" width="8" height="5" rx="2" transform="rotate(-24 8 22)" fill="#f58fc0" />
+                    <rect x="34" y="8" width="9" height="5" rx="2" transform="rotate(18 34 8)" fill="#6ec6e3" />
+                    <circle cx="22" cy="12" r="3.5" fill="#fbbf24" />
+                    <circle cx="52" cy="24" r="3" fill="#f26b9e" />
+                    <path d="M14 48C18 40 28 42 30 34" stroke="#6ec6e3" strokeWidth="2.4" strokeLinecap="round" />
+                    <path d="M40 56C44 48 52 50 56 40" stroke="#f58fc0" strokeWidth="2.4" strokeLinecap="round" />
+                    <polygon points="48,10 51,16 57,17 52,21 53,27 48,24 43,27 44,21 39,17 45,16" fill="#fbbf24" />
+                  </svg>
+                </div>
               </div>
 
               <div
                 ref={confettiBurstRightRef}
                 aria-hidden="true"
-                className="pointer-events-none hidden md:block absolute -top-6 right-16 z-20 will-change-transform"
+                className="pointer-events-none block absolute -top-5 right-12 sm:-top-6 sm:right-16 z-20 will-change-transform"
               >
-                <svg width="74" height="62" viewBox="0 0 74 62" fill="none">
-                  <rect x="10" y="18" width="8" height="4.5" rx="2" transform="rotate(28 10 18)" fill="#6ec6e3" />
-                  <rect x="46" y="12" width="8" height="4.5" rx="2" transform="rotate(-20 46 12)" fill="#f58fc0" />
-                  <circle cx="32" cy="10" r="3.5" fill="#fbbf24" />
-                  <circle cx="60" cy="28" r="3" fill="#6ec6e3" />
-                  <path d="M18 42C24 34 32 38 38 28" stroke="#f58fc0" strokeWidth="2.4" strokeLinecap="round" />
-                  <path d="M48 48C54 40 60 44 66 36" stroke="#fbbf24" strokeWidth="2.2" strokeLinecap="round" />
-                </svg>
+                <div className="scale-[0.7] md:scale-100 origin-top-right">
+                  <svg width="74" height="62" viewBox="0 0 74 62" fill="none">
+                    <rect x="10" y="18" width="8" height="4.5" rx="2" transform="rotate(28 10 18)" fill="#6ec6e3" />
+                    <rect x="46" y="12" width="8" height="4.5" rx="2" transform="rotate(-20 46 12)" fill="#f58fc0" />
+                    <circle cx="32" cy="10" r="3.5" fill="#fbbf24" />
+                    <circle cx="60" cy="28" r="3" fill="#6ec6e3" />
+                    <path d="M18 42C24 34 32 38 38 28" stroke="#f58fc0" strokeWidth="2.4" strokeLinecap="round" />
+                    <path d="M48 48C54 40 60 44 66 36" stroke="#fbbf24" strokeWidth="2.2" strokeLinecap="round" />
+                  </svg>
+                </div>
               </div>
 
               {/* Kid #1: Duolingo-style boy with party hat & bolsinha de confete */}
               <div
                 ref={kidConfettiLeftRef}
                 aria-hidden="true"
-                className="pointer-events-none hidden sm:block absolute -bottom-5 -left-11 z-20 will-change-transform drop-shadow-md"
+                className="pointer-events-none block absolute -bottom-5 right-1 sm:right-auto sm:-bottom-5 sm:-left-11 z-20 will-change-transform drop-shadow-md"
               >
-                <svg width="136" height="146" viewBox="0 0 136 146" fill="none">
+                <div className="scale-[0.7] sm:scale-90 lg:scale-100 origin-bottom-right sm:origin-bottom-left">
+                  <svg width="136" height="146" viewBox="0 0 136 146" fill="none">
                   {/* Confetti launching from the bolsinha/hand */}
                   <g style={{ transformBox: 'fill-box', transformOrigin: 'center' }} data-kid1-confetti data-dx="-28" data-dy="-46" data-rot="-240">
                     <circle cx="90" cy="60" r="4" fill="#f58fc0" stroke="#241f2e" strokeWidth="1.2" />
@@ -1354,16 +1448,18 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
                       </g>
                     </g>
                   </g>
-                </svg>
+                  </svg>
+                </div>
               </div>
 
               {/* Kid #2: Duolingo-style girl joyfully jumping on a pula-pula (trampoline) */}
               <div
                 ref={kidConfettiTopRef}
                 aria-hidden="true"
-                className="pointer-events-none hidden md:block absolute -top-14 left-1/2 -translate-x-1/2 z-20 will-change-transform drop-shadow-md"
+                className="pointer-events-none block absolute -top-[122px] left-1/2 -translate-x-1/2 md:-top-14 z-20 will-change-transform drop-shadow-md"
               >
-                <svg width="138" height="162" viewBox="0 0 156 184" fill="none">
+                <div className="scale-[0.64] sm:scale-80 md:scale-100 origin-bottom">
+                  <svg width="138" height="162" viewBox="0 0 156 184" fill="none">
                   {/* Ground shadow beneath the trampoline */}
                   <ellipse
                     data-kid2-shadow
@@ -1526,7 +1622,8 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
                       <ellipse cx="78" cy="76" rx="3.8" ry="1.8" fill="#f58fc0" />
                     </g>
                   </g>
-                </svg>
+                  </svg>
+                </div>
               </div>
 
               {/* Opposing Floating Photo Chips for 3D Depth */}
@@ -1629,7 +1726,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
                   </button>
                 </div>
 
-                <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6 text-white pointer-events-none">
+                <div className="absolute bottom-0 inset-x-0 p-5 pr-24 sm:p-6 sm:pr-6 text-white pointer-events-none">
                   <p className="text-xs font-semibold text-[#f58fc0]">
                     {currentAct.badge}
                   </p>
