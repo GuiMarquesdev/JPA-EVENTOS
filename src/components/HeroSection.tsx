@@ -1,9 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-  Images,
   Maximize2,
   SlidersHorizontal,
   Star,
@@ -14,7 +11,6 @@ import { SafeImage } from './SafeImage';
 import { ImageLightbox } from './ImageLightbox';
 import {
   DEFAULT_HERO_SLIDES,
-  HeroCarouselManagerModal,
   type HeroSlideOption,
 } from './HeroCarouselManagerModal';
 import { WhatsAppIcon } from './WhatsAppIcon';
@@ -121,15 +117,13 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
   const floatChipBottomRef = useRef<HTMLDivElement>(null);
 
   const prefersReducedMotion = useReducedMotion();
-  const [slides, setSlides] = useState<HeroSlideOption[]>(loadSavedHeroSlides);
+  const [slides] = useState<HeroSlideOption[]>(loadSavedHeroSlides);
   const [slideIdx, setSlideIdx] = useState(0);
   const [slideDir, setSlideDir] = useState(1);
   const [activeActIdx, setActiveActIdx] = useState(0);
   const [isManualOverride, setIsManualOverride] = useState(false);
   const [isCarouselPaused, setIsCarouselPaused] = useState(false);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
-  const [isManagerOpen, setIsManagerOpen] = useState(false);
-  const [storageWarning, setStorageWarning] = useState<string | null>(null);
 
   const manualOverrideRef = useRef(false);
   const activeActRef = useRef(0);
@@ -146,42 +140,13 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
   }, [slides]);
 
   useEffect(() => {
-    if (isCarouselPaused || isLightboxOpen || isManagerOpen || prefersReducedMotion || isManualOverride || slides.length <= 1) return;
+    if (isCarouselPaused || isLightboxOpen || prefersReducedMotion || isManualOverride || slides.length <= 1) return;
     const timer = window.setTimeout(() => {
       setSlideDir(1);
       setSlideIdx((prev) => (prev + 1) % slides.length);
     }, 5500);
     return () => window.clearTimeout(timer);
-  }, [slideIdx, slides.length, isCarouselPaused, isLightboxOpen, isManagerOpen, prefersReducedMotion, isManualOverride]);
-
-  const handleUpdateSlides = (nextSlides: HeroSlideOption[]) => {
-    setSlides(nextSlides);
-    setStorageWarning(null);
-    try {
-      window.localStorage.setItem(HERO_SLIDES_STORAGE_KEY, JSON.stringify(nextSlides));
-    } catch {
-      setStorageWarning('As fotos foram aplicadas agora, mas o navegador atingiu o limite de armazenamento local para salvar muitas fotos enviadas.');
-    }
-  };
-
-  const handleResetDefaultSlides = () => {
-    setSlides(DEFAULT_HERO_SLIDES);
-    setSlideIdx(0);
-    setStorageWarning(null);
-    try {
-      window.localStorage.removeItem(HERO_SLIDES_STORAGE_KEY);
-    } catch {
-      // Ignore storage cleanup errors
-    }
-  };
-
-  const handleStepSlide = (delta: -1 | 1) => {
-    if (slides.length <= 1) return;
-    manualOverrideRef.current = true;
-    setIsManualOverride(true);
-    setSlideDir(delta);
-    setSlideIdx((prev) => (prev + delta + slides.length) % slides.length);
-  };
+  }, [slideIdx, slides.length, isCarouselPaused, isLightboxOpen, prefersReducedMotion, isManualOverride]);
 
   const handleSelectAct = (actIndex: number) => {
     const act = HERO_STAGE_ACTS[actIndex];
@@ -1648,47 +1613,10 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
                   className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent pointer-events-none"
                 />
 
-                {slides.length > 1 && (
-                  <div
-                    onClick={(e) => e.stopPropagation()}
-                    className="absolute top-4 left-4 z-10 inline-flex items-center gap-1 p-1 bg-[#241f2e]/85 backdrop-blur-xs text-white rounded-[10px] border border-white/15"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => handleStepSlide(-1)}
-                      aria-label="Foto anterior do carrossel"
-                      className="p-1 hover:bg-white/15 rounded-[7px] transition-colors cursor-pointer"
-                    >
-                      <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
-                    </button>
-                    <span className="px-1.5 font-mono text-[11px] tabular-nums">
-                      {safeSlideIdx + 1}/{slides.length}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => handleStepSlide(1)}
-                      aria-label="Próxima foto do carrossel"
-                      className="p-1 hover:bg-white/15 rounded-[7px] transition-colors cursor-pointer"
-                    >
-                      <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </button>
-                  </div>
-                )}
-
                 <div
                   onClick={(e) => e.stopPropagation()}
                   className="absolute top-4 right-4 z-10 flex items-center gap-2"
                 >
-                  <button
-                    type="button"
-                    onClick={() => setIsManagerOpen(true)}
-                    aria-label="Escolher fotos do carrossel"
-                    title="Escolher ou enviar fotos do carrossel"
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-[#241f2e]/85 hover:bg-[#241f2e] backdrop-blur-xs text-white text-[11px] font-medium rounded-[10px] border border-white/15 transition-colors cursor-pointer"
-                  >
-                    <Images className="w-3.5 h-3.5 text-[#f58fc0]" aria-hidden="true" />
-                    <span>Escolher fotos</span>
-                  </button>
                   <button
                     type="button"
                     onClick={() => setIsLightboxOpen(true)}
@@ -1770,22 +1698,6 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
         onClose={() => setIsLightboxOpen(false)}
         onChangeIndex={handleLightboxIndexChange}
         title="Eventos JPA Eventos BA · Salvador"
-      />
-
-      <HeroCarouselManagerModal
-        isOpen={isManagerOpen}
-        slides={slides}
-        activeIndex={safeSlideIdx}
-        storageWarning={storageWarning}
-        onUpdateSlides={handleUpdateSlides}
-        onPreviewSlide={(idx) => {
-          manualOverrideRef.current = true;
-          setIsManualOverride(true);
-          setSlideDir(idx >= safeSlideIdx ? 1 : -1);
-          setSlideIdx(idx);
-        }}
-        onResetDefault={handleResetDefaultSlides}
-        onClose={() => setIsManagerOpen(false)}
       />
     </section>
   );

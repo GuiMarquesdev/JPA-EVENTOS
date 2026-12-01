@@ -175,7 +175,12 @@ export function ToolcraftBuilder({
 
           <button
             type="button"
-            onClick={onResetAll}
+            onClick={() => {
+              onResetAll();
+              setSubmitted(false);
+              setSubmittedMessage('');
+              setFormError(null);
+            }}
             className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#5c5868] hover:text-[#241f2e] bg-white border border-[#f3d9e6] rounded-[12px] transition-colors self-start lg:self-auto cursor-pointer"
           >
             <RotateCcw className="w-4 h-4" aria-hidden="true" />

@@ -7,6 +7,7 @@ import { HeroSection } from './components/HeroSection';
 import { GalleryStrip } from './components/GalleryStrip';
 import { CatalogSection } from './components/CatalogSection';
 import { StorySection } from './components/StorySection';
+import { CorporatePartnersSection } from './components/CorporatePartnersSection';
 import { ReviewsAndFaqSection } from './components/ReviewsAndFaqSection';
 import { ToolcraftBuilder } from './components/ToolcraftBuilder';
 import { SocialAndFooter } from './components/SocialAndFooter';
@@ -16,11 +17,7 @@ import { SOCIAL_LINKS } from './data/jpaData';
 
 export default function App() {
   const [activeView, setActiveView] = useState<PageView>('inicio');
-  const [selectedQuantities, setSelectedQuantities] = useState<Record<string, number>>({
-    'animacao-infantil': 1,
-    'piscina-bolinhas': 1,
-    'algodao-doce': 1,
-  });
+  const [selectedQuantities, setSelectedQuantities] = useState<Record<string, number>>({});
 
   const selectedIds = useMemo(
     () => Object.keys(selectedQuantities).filter((id) => (selectedQuantities[id] ?? 0) > 0),
@@ -110,6 +107,7 @@ export default function App() {
               onNavigate={setActiveView}
             />
             <StorySection onNavigate={setActiveView} />
+            <CorporatePartnersSection onNavigate={setActiveView} />
             <ReviewsAndFaqSection />
             <ToolcraftBuilder
               selectedQuantities={selectedQuantities}
@@ -127,6 +125,10 @@ export default function App() {
             onNavigate={setActiveView}
             isStandalonePage
           />
+        )}
+
+        {activeView === 'empresas' && (
+          <CorporatePartnersSection onNavigate={setActiveView} isStandalonePage />
         )}
 
         {activeView === 'historia' && <StorySection onNavigate={setActiveView} />}

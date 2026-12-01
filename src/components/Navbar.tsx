@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { SOCIAL_LINKS } from '../data/jpaData';
 
-export type PageView = 'inicio' | 'catalogo' | 'historia' | 'avaliacoes' | 'toolcraft';
+export type PageView = 'inicio' | 'catalogo' | 'empresas' | 'historia' | 'avaliacoes' | 'toolcraft';
 
 interface NavbarProps {
   activeView: PageView;
@@ -13,8 +13,9 @@ interface NavbarProps {
 const NAV_ITEMS: { id: PageView; label: string }[] = [
   { id: 'inicio', label: 'Início' },
   { id: 'catalogo', label: 'Catálogo' },
+  { id: 'empresas', label: 'Empresas' },
   { id: 'historia', label: 'Nossa História' },
-  { id: 'avaliacoes', label: 'Avaliações e FAQ' },
+  { id: 'avaliacoes', label: 'Avaliações' },
   { id: 'toolcraft', label: 'Monte Sua Festa' },
 ];
 
@@ -44,10 +45,10 @@ export function Navbar({ activeView, onSelectView, selectedCount }: NavbarProps)
           JPA Eventos BA
         </a>
 
-        {/* Zone 2: 5 single-line nav links */}
+        {/* Zone 2: Concise single-line nav links */}
         <nav
           aria-label="Navegação principal"
-          className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#5c5868]"
+          className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-medium text-[#5c5868]"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeView === item.id;

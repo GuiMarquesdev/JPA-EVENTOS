@@ -86,6 +86,29 @@ export interface EventPreset {
   itemIds: string[];
 }
 
+export interface CorporatePartnerCase {
+  id: 'chevrolet' | 'sus' | 'novo-hotel';
+  index: string;
+  name: string;
+  fullName?: string;
+  sector: string;
+  format: string;
+  headline: string;
+  summary: string;
+  servicesProvided: string[];
+  highlightMetric: string;
+  image: string;
+  imageAlt: string;
+  objectPosition?: string;
+  recommendedItemIds: string[];
+}
+
+export interface CorporateGuarantee {
+  index: string;
+  title: string;
+  detail: string;
+}
+
 export const BRAND_IMAGES = {
   hero: '/src/assets/images/hero_salvador_festa_1795453350038.jpg',
   heroReal1: '/assets/aistudio/a9512c70-e0a3-4ec8-9bc7-05dfc9d3bc93_c2e9d462.jpg',
@@ -102,7 +125,7 @@ export const BRAND_IMAGES = {
   lanchesTapioca: '/assets/aistudio/images__1__0c0a57e9.jpg',
   lanchesHotDog: '/assets/aistudio/images_9e21a35b.jpg',
   lanchesChurros: '/src/assets/images/churros_sem_marca_1795702069812.jpg',
-  lanchesPastel: '/src/assets/images/pastel_frito_real.jpg',
+  lanchesPastel: '/src/assets/images/pastel_cestinha_v2.jpg',
   lanchesAcai: '/src/assets/images/acai_real_foto.jpg',
   animacao: '/src/assets/images/pintura_artistica_natural_1795700243663.jpg',
   pulaPulaReal: '/assets/aistudio/WhatsApp_Image_2026-11-25_at_13.38.43__1__78b0bc4d.jpeg',
@@ -143,6 +166,9 @@ export const BRAND_IMAGES = {
   equipeFestaStitch: '/src/assets/images/equipe_festa_stitch_v2.jpg',
   frutasEsculpidas: '/src/assets/images/frutas_esculpidas_rosqueiro_v2.jpg',
   mocktailsDrinks: '/src/assets/images/mocktails_drinks_v2.jpg',
+  piscinaBolinhasRedeMontada: '/assets/aistudio/WhatsApp_Image_2026-11-28_at_15.59.13_eb4a31ac.jpeg',
+  piscinaBolinhasTapeteAzul: '/assets/aistudio/WhatsApp_Image_2026-11-28_at_15.59.12_9559d873.jpeg',
+  equipeGarcomBandejas: '/assets/aistudio/WhatsApp_Image_2026-11-28_at_15.59.19_1bcf9ebd.jpeg',
 } as const;
 
 export const HERO_CAROUSEL_SLIDES = [
@@ -204,14 +230,14 @@ export const SERVICE_CATEGORIES: CategoryMeta[] = [
         objectPosition: 'object-[50%_22%]',
       },
       {
-        src: BRAND_IMAGES.barracaMadeiraTiaK1,
-        alt: 'Tia K1 da Estripulia das Kas e operadora da JPA Eventos BA atrás das barracas ripadas de madeira',
-        objectPosition: 'object-[50%_28%]',
+        src: '/src/assets/images/hero_slide_1.jpg',
+        alt: 'Animadoras da Estripulia das Kas caracterizadas ao lado da mesa do bolo com balões rosa em Salvador',
+        objectPosition: 'object-[50%_35%]',
       },
       {
-        src: BRAND_IMAGES.equipeFestaStitch,
-        alt: 'Tia K1 animando festa temática com a equipe de apoio da JPA Eventos BA atrás da mesa decorada',
-        objectPosition: 'object-[50%_38%]',
+        src: '/assets/aistudio/WhatsApp_Image_2026-11-27_at_09.37.36_b6575f32.jpeg',
+        alt: 'Tia K1 da Estripulia das Kas com figurino colorido, cubos ABC e arco orgânico de balões',
+        objectPosition: 'object-[50%_20%]',
       },
     ],
   },
@@ -240,6 +266,11 @@ export const SERVICE_CATEGORIES: CategoryMeta[] = [
         src: BRAND_IMAGES.pulaPulaEstrutura,
         alt: 'Camas elásticas montadas lado a lado com rede de proteção colorida',
         objectPosition: 'object-center',
+      },
+      {
+        src: BRAND_IMAGES.piscinaBolinhasRedeMontada,
+        alt: 'Piscina de bolinhas 1x1m alta com rede de proteção colorida e tapete de apoio',
+        objectPosition: 'object-[50%_55%]',
       },
       {
         src: BRAND_IMAGES.escorregadorGramado,
@@ -293,6 +324,11 @@ export const SERVICE_CATEGORIES: CategoryMeta[] = [
     imageAlt: 'Equipe uniformizada da JPA Eventos BA com aventais rosa da marca em festa infantil decorada em Salvador',
     gallery: [
       {
+        src: BRAND_IMAGES.equipeGarcomBandejas,
+        alt: 'Garçom uniformizado da JPA Eventos BA servindo churros e mini pizzas com sorriso em festa com inflável',
+        objectPosition: 'object-[50%_22%]',
+      },
+      {
         src: BRAND_IMAGES.equipeGarconsGravata,
         alt: 'Garçons de camisa social branca e gravata ao lado da recepcionista em festa decorada',
         objectPosition: 'object-[50%_26%]',
@@ -306,11 +342,6 @@ export const SERVICE_CATEGORIES: CategoryMeta[] = [
         src: BRAND_IMAGES.equipeSelfieSalao,
         alt: 'Fundadora e equipe de garçonete, copeira e apoio uniformizados em salão decorado com máquina de algodão doce ao fundo',
         objectPosition: 'object-[50%_25%]',
-      },
-      {
-        src: BRAND_IMAGES.frutasEsculpidas,
-        alt: 'Mesa com frutas esculpidas artesanalmente para estação de rosqueiro e drinks',
-        objectPosition: 'object-center',
       },
       {
         src: BRAND_IMAGES.equipeChurrasco,
@@ -336,8 +367,8 @@ export const SERVICE_CATEGORIES: CategoryMeta[] = [
     imageAlt: 'Arco de balões colorido em entrada de clínica em Salvador com carrinho de pipoca da JPA Eventos BA',
     gallery: [
       {
-        src: '/src/assets/images/baloes_arco_colorido_real.jpg',
-        alt: 'Arco colorido com balões vibrantes montado ao ar livre para entrada de evento',
+        src: BRAND_IMAGES.arcoOrganico,
+        alt: 'Arco orgânico com balões vibrantes montado para entrada e painel de evento',
         objectPosition: 'object-center',
       },
       {
@@ -382,11 +413,6 @@ export const SERVICES_CATALOG: ServiceItem[] = [
     idealFor: 'Aniversários em casa, condomínios, escolas e hotéis',
     unitLabel: 'pacote',
     images: [
-      {
-        src: '/src/assets/images/hero_slide_6.jpg',
-        alt: 'Animadora da JPA Eventos BA conduzindo brincadeira com chuva de espuma e crianças se divertindo em festa infantil',
-        objectPosition: 'object-[32%_45%]',
-      },
       {
         src: BRAND_IMAGES.equipeFestaStitch,
         alt: 'Tia K1 animando festa temática ao lado da equipe da JPA Eventos BA',
@@ -507,6 +533,16 @@ export const SERVICES_CATALOG: ServiceItem[] = [
         objectPosition: 'object-center',
       },
       {
+        src: BRAND_IMAGES.piscinaBolinhasTapeteAzul,
+        alt: 'Piscina de bolinhas 1x1m montada sobre tapete azul com bolinhas coloridas',
+        objectPosition: 'object-[50%_58%]',
+      },
+      {
+        src: BRAND_IMAGES.piscinaBolinhasRedeMontada,
+        alt: 'Piscina de bolinhas 1x1m alta com rede completa de proteção colorida',
+        objectPosition: 'object-[50%_55%]',
+      },
+      {
         src: BRAND_IMAGES.piscinaRedeBolinhas,
         alt: 'Detalhe das bolinhas coloridas limpas dentro da piscina de proteção amarela',
         objectPosition: 'object-center',
@@ -531,9 +567,9 @@ export const SERVICES_CATALOG: ServiceItem[] = [
         objectPosition: 'object-center',
       },
       {
-        src: '/src/assets/images/escorregador_real.jpg',
-        alt: 'Escorregador infantil amarelo e azul com rede de proteção',
-        objectPosition: 'object-[50%_48%]',
+        src: '/src/assets/images/brinquedos_area_baby_clean.jpg',
+        alt: 'Escorregador infantil laranja combinado com piscina de bolinhas e gangorras montados no pátio',
+        objectPosition: 'object-[50%_42%]',
       },
     ],
   },
@@ -550,9 +586,9 @@ export const SERVICES_CATALOG: ServiceItem[] = [
     unitLabel: 'unidade',
     images: [
       {
-        src: '/src/assets/images/gangorra_real.jpg',
-        alt: 'Gangorra infantil dupla colorida com pegadores ergonômicos sobre grama',
-        objectPosition: 'object-[50%_46%]',
+        src: '/src/assets/images/gangorra_area_baby_clean.jpg',
+        alt: 'Gangorras infantis vermelha, laranja e verde montadas sobre tapete em área baby',
+        objectPosition: 'object-[50%_28%]',
       },
     ],
   },
@@ -576,6 +612,11 @@ export const SERVICES_CATALOG: ServiceItem[] = [
         src: '/src/assets/images/brinquedos_mar_bolinhas.jpg',
         alt: 'Combinação completa de piscina de bolinhas e brinquedos infantis montados pela JPA Eventos BA',
         objectPosition: 'object-center',
+      },
+      {
+        src: BRAND_IMAGES.piscinaBolinhasTapeteAzul,
+        alt: 'Piscina de bolinhas 1x1m montada com tapete azul em área externa de festa',
+        objectPosition: 'object-[50%_58%]',
       },
     ],
   },
@@ -722,6 +763,11 @@ export const SERVICES_CATALOG: ServiceItem[] = [
         src: BRAND_IMAGES.pizzaBaby,
         alt: 'Mini pizzas e massas artesanais variadas preparadas pela equipe da JPA Eventos BA',
         objectPosition: 'object-center',
+      },
+      {
+        src: BRAND_IMAGES.equipeGarcomBandejas,
+        alt: 'Garçom da JPA Eventos BA servindo mini pizzas quentinhas e churros artesanais para convidados',
+        objectPosition: 'object-[50%_38%]',
       },
     ],
   },
@@ -898,13 +944,6 @@ export const SERVICES_CATALOG: ServiceItem[] = [
     highlights: ['Postura profissional e cordial', 'Controle de reposição nas mesas', 'Experiência em festas e hotéis'],
     idealFor: 'Festas familiares, corporativas e recepções',
     unitLabel: 'profissional',
-    images: [
-      {
-        src: BRAND_IMAGES.equipeGarconsGravata,
-        alt: 'Garçons uniformizados com camisa social branca e gravata em evento em Salvador',
-        objectPosition: 'object-[50%_26%]',
-      },
-    ],
   },
   {
     id: 'garconete',
@@ -957,13 +996,6 @@ export const SERVICES_CATALOG: ServiceItem[] = [
     ],
     idealFor: 'Festas de 15 anos, casamentos, eventos adultos e hotéis',
     unitLabel: 'serviço',
-    images: [
-      {
-        src: BRAND_IMAGES.frutasEsculpidas,
-        alt: 'Mesa montada com melancia, abacaxi e mamão esculpidos artesanalmente para estação de rosqueiro e drinks',
-        objectPosition: 'object-center',
-      },
-    ],
   },
   {
     id: 'churrasqueiro',
@@ -976,13 +1008,6 @@ export const SERVICES_CATALOG: ServiceItem[] = [
     highlights: ['Modalidade Espetinho ou Tradicional', 'Uniformizado e com ritmo constante na brasa', 'Ideal para áreas gourmet, sítios e condomínios'],
     idealFor: 'Churrascos em condomínios, chácaras e aniversários adultos',
     unitLabel: 'profissional',
-    images: [
-      {
-        src: BRAND_IMAGES.equipeChurrasco,
-        alt: 'Profissional da equipe JPA Eventos BA com avental rosa preparando churrasco na churrasqueira durante evento',
-        objectPosition: 'object-[50%_45%]',
-      },
-    ],
   },
   {
     id: 'barman-mocktail',
@@ -995,13 +1020,6 @@ export const SERVICES_CATALOG: ServiceItem[] = [
     highlights: ['Opções 100% sem álcool para crianças (Mocktails)', 'Drinks clássicos de frutas tropicais', 'Preparo ao vivo com visual refrescante'],
     idealFor: 'Aniversários, 15 anos, piscina e festas temáticas',
     unitLabel: 'serviço',
-    images: [
-      {
-        src: BRAND_IMAGES.mocktailsDrinks,
-        alt: 'Dois copos de drinks naturais de maracujá e limão com hortelã preparados pela equipe JPA Eventos BA',
-        objectPosition: 'object-center',
-      },
-    ],
   },
   {
     id: 'recepcionista',
@@ -1443,3 +1461,94 @@ export const SALVADOR_NEIGHBORHOODS = [
   'Graça',
   'Lauro de Freitas / Região',
 ];
+
+export const CORPORATE_PARTNERS: CorporatePartnerCase[] = [
+  {
+    id: 'chevrolet',
+    index: '01',
+    name: 'Chevrolet',
+    sector: 'Automotivo',
+    format: 'Concessionárias · Feirões e Lançamentos',
+    headline: 'Recepção de clientes e ativações promocionais com montagem pontual desde cedo',
+    summary:
+      'Para ações comerciais em concessionárias e lançamentos automotivos, a JPA Eventos BA entra antes da abertura das portas com arcos de balões nas cores da campanha, estações de lanches ao vivo para famílias e equipe treinada para receber o público.',
+    servicesProvided: [
+      'Arcos de balões de entrada de loja e ornamentação no padrão da marca',
+      'Barracas de pipoca, algodão doce e lanches ao vivo para clientes e famílias',
+      'Equipe uniformizada de recepção, apoio operacional e garçons',
+    ],
+    highlightMetric: 'Montagem antecipada às 7h30',
+    image: BRAND_IMAGES.acaoLoja,
+    imageAlt:
+      'Fundadora da JPA Eventos BA uniformizada ao lado da equipe de atendimento durante ação promocional corporativa em loja',
+    objectPosition: 'object-[50%_20%]',
+    recommendedItemIds: ['arcos-baloes', 'pipoca', 'algodao-doce', 'recepcionista'],
+  },
+  {
+    id: 'sus',
+    index: '02',
+    name: 'SUS',
+    fullName: 'Sistema Único de Saúde',
+    sector: 'Saúde Pública',
+    format: 'Campanhas · Mutirões e Ações Comunitárias',
+    headline: 'Acolhimento lúdico e estrutura completa para campanhas de prevenção e atendimento ao público',
+    summary:
+      'Em campanhas de saúde pública, vacinação e ações sociais em Salvador, levamos leveza para crianças e tranquilidade para as famílias — combinando pintura artística hipoalergênica, recreação educativa, arcos temáticos e barracas organizadas.',
+    servicesProvided: [
+      'Pintura artística hipoalergênica e animação infantil com a Estripulia das Kas',
+      'Arcos de balões temáticos nas cores da campanha (como Outubro Rosa e vacinação)',
+      'Barracas de pipoca e algodão doce padronizadas com equipe dedicada',
+    ],
+    highlightMetric: 'Acolhimento humano e seguro',
+    image: BRAND_IMAGES.baloes,
+    imageAlt:
+      'Arco de balões colorido e estação de pipoca da JPA Eventos BA montados na entrada de unidade de saúde em campanha Outubro Rosa',
+    objectPosition: 'object-center',
+    recommendedItemIds: ['arcos-baloes', 'pintura-artistica', 'pipoca', 'algodao-doce'],
+  },
+  {
+    id: 'novo-hotel',
+    index: '03',
+    name: 'Novotel Salvador',
+    sector: 'Hotelaria & Hospitalidade',
+    format: 'Recepções · Eventos Empresariais e Datas Comemorativas',
+    headline: 'Gastronomia ao vivo em louça, garçons em traje social e ambientação de alto padrão',
+    summary:
+      'Nosso atendimento em hotelaria segue rigorosamente o protocolo de salão: equipe de garçons de camisa social e gravata, copeiras, barman de mocktails, estações gourmet servidas com garfo e faca, mesa de frutas esculpidas e painéis de balões orgânicos.',
+    servicesProvided: [
+      'Garçons em traje social completo, copeira e barman para coquetéis sem álcool',
+      'Estações Gourmet ao vivo (tapioca, crepe francês e mesa de frutas esculpidas)',
+      'Arcos orgânicos e paredões de balões alinhados à identidade do evento',
+    ],
+    highlightMetric: 'Padrão hoteleiro com Nota Fiscal',
+    image: BRAND_IMAGES.lanchesReal2,
+    imageAlt:
+      'Estação de madeira da JPA Eventos BA montada com frutas frescas esculpidas e coqueteleiras em evento ao ar livre de hotelaria',
+    objectPosition: 'object-center',
+    recommendedItemIds: ['garcom', 'copeira', 'barman-mocktail', 'tapioca', 'arcos-baloes'],
+  },
+];
+
+export const CORPORATE_GUARANTEES: CorporateGuarantee[] = [
+  {
+    index: '01',
+    title: 'Contrato & Nota Fiscal',
+    detail: 'Formalização completa para empresas privadas, redes hoteleiras e instituições públicas.',
+  },
+  {
+    index: '02',
+    title: 'Faturamento Corporativo',
+    detail: 'Aceitamos boleto bancário mensal, Pix e cartões conforme o fluxo financeiro do contratante.',
+  },
+  {
+    index: '03',
+    title: 'Pontualidade de Protocolo',
+    detail: 'Chegada e montagem antes da abertura de loja, check-in hoteleiro ou início da campanha.',
+  },
+  {
+    index: '04',
+    title: 'Equipe Uniformizada',
+    detail: 'Profissionais identificados com traje social completo ou avental padrão JPA Eventos BA.',
+  },
+];
+

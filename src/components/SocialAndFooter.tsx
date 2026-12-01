@@ -406,6 +406,13 @@ export function SocialAndFooter({ onNavigate }: SocialAndFooterProps) {
           </button>
           <button
             type="button"
+            onClick={() => handleLink('empresas')}
+            className="hover:text-[#241f2e] transition-colors cursor-pointer"
+          >
+            Empresas
+          </button>
+          <button
+            type="button"
             onClick={() => handleLink('historia')}
             className="hover:text-[#241f2e] transition-colors cursor-pointer"
           >

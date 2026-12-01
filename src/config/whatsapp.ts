@@ -1,4 +1,4 @@
-export const OWNER_WHATSAPP_DIGITS = '5571999990000'; // DDI + DDD + número (apenas dígitos)
+export const OWNER_WHATSAPP_DIGITS = '557196625956'; // DDI + DDD + número (apenas dígitos)
 
 export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${OWNER_WHATSAPP_DIGITS}?text=${encodeURIComponent(message)}`;
