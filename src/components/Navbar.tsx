@@ -13,10 +13,10 @@ interface NavbarProps {
 const NAV_ITEMS: { id: PageView; label: string }[] = [
   { id: 'inicio', label: 'Início' },
   { id: 'catalogo', label: 'Catálogo' },
-  { id: 'empresas', label: 'Empresas' },
-  { id: 'historia', label: 'Nossa História' },
-  { id: 'avaliacoes', label: 'Avaliações' },
   { id: 'toolcraft', label: 'Monte Sua Festa' },
+  { id: 'historia', label: 'Nossa História' },
+  { id: 'avaliacoes', label: 'Avaliação' },
+  { id: 'empresas', label: 'Empresas Atendidas' },
 ];
 
 export function Navbar({ activeView, onSelectView, selectedCount }: NavbarProps) {
@@ -32,7 +32,7 @@ export function Navbar({ activeView, onSelectView, selectedCount }: NavbarProps)
 
   return (
     <header className="sticky top-0 z-40 bg-[#fffbfa]/95 backdrop-blur-sm border-b border-[#f3d9e6]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 xl:gap-8">
         {/* Zone 1: Single-element Brand Wordmark */}
         <a
           href="#inicio"
@@ -48,7 +48,7 @@ export function Navbar({ activeView, onSelectView, selectedCount }: NavbarProps)
         {/* Zone 2: Concise single-line nav links */}
         <nav
           aria-label="Navegação principal"
-          className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-medium text-[#5c5868]"
+          className="hidden lg:flex items-center gap-3.5 xl:gap-5 text-[13px] xl:text-sm font-medium text-[#5c5868]"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeView === item.id;
