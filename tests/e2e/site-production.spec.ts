@@ -257,7 +257,11 @@ test.describe('JPA Eventos BA — Validação Completa de Produção', () => {
     const sendLink = builder.getByRole('link', { name: 'Enviar no WhatsApp' });
     await expect(sendLink).toHaveAttribute('href', /^https:\/\/wa\.me\/557196625956\?text=/);
     const href = (await sendLink.getAttribute('href')) || '';
-    expect(decodeURIComponent(href)).toContain('Teste Automatizado JPA');
+    const decoded = decodeURIComponent(href);
+    expect(decoded).toContain('Teste Automatizado JPA');
+    expect(decoded).toContain('*Serviços selecionados (4 itens):*');
+    expect(decoded).not.toContain('Data pretendida: -');
+    expect(decoded).not.toContain('Observações: -');
 
     // Limpa seleção e garante retorno ao zero
     await builder.getByRole('button', { name: 'Limpar Seleção' }).click();

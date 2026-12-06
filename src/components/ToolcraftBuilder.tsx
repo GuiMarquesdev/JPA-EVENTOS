@@ -36,6 +36,27 @@ const BALLOON_PALETTES = [
   'Cores da Marca / Tema Personalizado',
 ];
 
+function formatPhoneBR(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  const digits = trimmed.replace(/\D/g, '');
+  if (digits.length === 11) {
+    return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+  }
+  if (digits.length === 10) {
+    return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
+  }
+  return trimmed;
+}
+
+function formatDateBR(isoDate: string): string {
+  const parts = isoDate.trim().split('-');
+  if (parts.length === 3) {
+    return `${parts[2]}/${parts[1]}/${parts[0]}`;
+  }
+  return isoDate.trim();
+}
+
 export function ToolcraftBuilder({
   selectedQuantities,
   onSetQuantity,
@@ -82,22 +103,46 @@ export function ToolcraftBuilder({
   );
 
   const whatsappSummaryText = useMemo(() => {
-    const selectedServiceLabels = selectedItems.map((item) => `${item.qty}x ${item.name}`);
-
-    return [
+    const formattedPhone = formatPhoneBR(clientPhone);
+    const lines: string[] = [
       '*NOVO ROTEIRO DE FESTA / ORÇAMENTO*',
       '',
-      `- Nome ou empresa: ${clientName.trim() || '-'}`,
-      `- WhatsApp: ${clientPhone.trim() || '-'}`,
-      `- Formato do evento: ${eventType || '-'}`,
-      `- Bairro em Salvador / Região: ${neighborhood || '-'}`,
-      `- Data pretendida: ${eventDate || '-'}`,
-      `- Convidados estimados: ${guests} pessoas`,
-      `- Duração da festa: ${hours} horas`,
-      `- Serviços selecionados: ${selectedServiceLabels.length ? selectedServiceLabels.join(', ') : '-'}`,
-      `- Paleta dos balões: ${hasBalloonSelected ? balloonColors : '-'}`,
-      `- Observações: ${notes.trim() || '-'}`,
-    ].join('\n');
+    ];
+
+    if (clientName.trim()) {
+      lines.push(`- Nome ou empresa: ${clientName.trim()}`);
+    }
+    if (formattedPhone) {
+      lines.push(`- WhatsApp: ${formattedPhone}`);
+    }
+    lines.push(`- Formato do evento: ${eventType}`);
+    lines.push(`- Bairro em Salvador / Região: ${neighborhood}`);
+    if (eventDate.trim()) {
+      lines.push(`- Data pretendida: ${formatDateBR(eventDate)}`);
+    }
+    lines.push(`- Convidados estimados: ${guests} pessoas`);
+    lines.push(`- Duração da festa: ${hours} horas`);
+
+    if (selectedItems.length > 0) {
+      lines.push('');
+      lines.push(
+        `*Serviços selecionados (${selectedItems.length} ${
+          selectedItems.length === 1 ? 'item' : 'itens'
+        }):*`
+      );
+      for (const item of selectedItems) {
+        lines.push(`- ${item.qty}x ${item.name}`);
+      }
+    }
+
+    if (hasBalloonSelected) {
+      lines.push(`- Paleta dos balões: ${balloonColors}`);
+    }
+    if (notes.trim()) {
+      lines.push(`- Observações: ${notes.trim()}`);
+    }
+
+    return lines.join('\n');
   }, [
     balloonColors,
     clientName,

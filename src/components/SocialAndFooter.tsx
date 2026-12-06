@@ -52,15 +52,36 @@ export function SocialAndFooter({ onNavigate }: SocialAndFooterProps) {
 
     setErro(null);
 
-    const mensagem = [
+    const rawDigits = telefone.trim().replace(/\D/g, '');
+    const formattedPhone =
+      rawDigits.length === 11
+        ? `(${rawDigits.slice(0, 2)}) ${rawDigits.slice(2, 7)}-${rawDigits.slice(7)}`
+        : rawDigits.length === 10
+          ? `(${rawDigits.slice(0, 2)}) ${rawDigits.slice(2, 6)}-${rawDigits.slice(6)}`
+          : telefone.trim();
+
+    const lines = [
       '*NOVO CONTATO / FORMULÁRIO DO SITE*',
       '',
-      `- Nome: ${nome.trim() || '-'}`,
-      `- WhatsApp: ${telefone.trim() || '-'}`,
-      `- E-mail: ${email.trim() || '-'}`,
-      `- Serviços selecionados: ${servicos.length ? servicos.join(', ') : '-'}`,
-      `- Mensagem: ${observacoes.trim() || '-'}`,
-    ].join('\n');
+      `- Nome: ${nome.trim()}`,
+      `- WhatsApp: ${formattedPhone}`,
+    ];
+
+    if (email.trim()) {
+      lines.push(`- E-mail: ${email.trim()}`);
+    }
+    if (servicos.length > 0) {
+      lines.push('');
+      lines.push('*Serviços de interesse:*');
+      for (const servico of servicos) {
+        lines.push(`- ${servico}`);
+      }
+    }
+    if (observacoes.trim()) {
+      lines.push(`- Mensagem: ${observacoes.trim()}`);
+    }
+
+    const mensagem = lines.join('\n');
 
     openWhatsAppWithMessage(mensagem);
     setMensagemEnviada(mensagem);
