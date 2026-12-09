@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { type MouseEvent, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { SOCIAL_LINKS } from '../data/jpaData';
+import { getRoutePath, type PageView } from '../config/routes';
 
-export type PageView = 'inicio' | 'catalogo' | 'empresas' | 'historia' | 'avaliacoes' | 'toolcraft';
+export type { PageView };
 
 interface NavbarProps {
   activeView: PageView;
@@ -22,7 +23,11 @@ const NAV_ITEMS: { id: PageView; label: string }[] = [
 export function Navbar({ activeView, onSelectView, selectedCount }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const handleNavClick = (view: PageView) => {
+  const handleNavClick = (e: MouseEvent<HTMLAnchorElement>, view: PageView) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
     if (view === activeView) {
       window.scrollTo(0, 0);
     }
@@ -35,17 +40,14 @@ export function Navbar({ activeView, onSelectView, selectedCount }: NavbarProps)
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 xl:gap-8">
         {/* Zone 1: Single-element Brand Wordmark */}
         <a
-          href="#inicio"
-          onClick={(e) => {
-            e.preventDefault();
-            handleNavClick('inicio');
-          }}
+          href={getRoutePath('inicio')}
+          onClick={(e) => handleNavClick(e, 'inicio')}
           className="font-display text-lg sm:text-xl font-bold tracking-tight text-[#241f2e] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f58fc0] rounded"
         >
           JPA Eventos BA
         </a>
 
-        {/* Zone 2: Concise single-line nav links */}
+        {/* Zone 2: Concise single-line internal nav links */}
         <nav
           aria-label="Navegação principal"
           className="hidden lg:flex items-center gap-3.5 xl:gap-5 text-[13px] xl:text-sm font-medium text-[#5c5868]"
@@ -53,10 +55,11 @@ export function Navbar({ activeView, onSelectView, selectedCount }: NavbarProps)
           {NAV_ITEMS.map((item) => {
             const isActive = activeView === item.id;
             return (
-              <button
+              <a
                 key={item.id}
-                type="button"
-                onClick={() => handleNavClick(item.id)}
+                href={getRoutePath(item.id)}
+                aria-current={isActive ? 'page' : undefined}
+                onClick={(e) => handleNavClick(e, item.id)}
                 className={`relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f58fc0] rounded ${
                   isActive
                     ? 'text-[#241f2e] font-semibold'
@@ -72,7 +75,7 @@ export function Navbar({ activeView, onSelectView, selectedCount }: NavbarProps)
                     className="absolute inset-x-0 -bottom-[21px] h-0.5 bg-[#f58fc0]"
                   />
                 )}
-              </button>
+              </a>
             );
           })}
         </nav>
@@ -106,11 +109,12 @@ export function Navbar({ activeView, onSelectView, selectedCount }: NavbarProps)
           {NAV_ITEMS.map((item) => {
             const isActive = activeView === item.id;
             return (
-              <button
+              <a
                 key={item.id}
-                type="button"
-                onClick={() => handleNavClick(item.id)}
-                className={`w-full text-left px-3 py-3 rounded-[12px] text-base font-medium transition-colors cursor-pointer ${
+                href={getRoutePath(item.id)}
+                aria-current={isActive ? 'page' : undefined}
+                onClick={(e) => handleNavClick(e, item.id)}
+                className={`block w-full text-left px-3 py-3 rounded-[12px] text-base font-medium transition-colors cursor-pointer ${
                   isActive
                     ? 'bg-[#ffe6f0] text-[#241f2e] font-semibold'
                     : 'text-[#5c5868] hover:bg-[#fffbfa]'
@@ -119,7 +123,7 @@ export function Navbar({ activeView, onSelectView, selectedCount }: NavbarProps)
                 {item.id === 'toolcraft' && selectedCount > 0
                   ? `${item.label} (${selectedCount})`
                   : item.label}
-              </button>
+              </a>
             );
           })}
           <div className="pt-3 border-t border-[#f3d9e6]">
@@ -137,3 +141,4 @@ export function Navbar({ activeView, onSelectView, selectedCount }: NavbarProps)
     </header>
   );
 }
+

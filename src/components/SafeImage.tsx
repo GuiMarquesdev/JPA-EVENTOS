@@ -6,6 +6,9 @@ interface SafeImageProps {
   alt: string;
   className?: string;
   fallbackTitle?: string;
+  loading?: 'eager' | 'lazy';
+  decoding?: 'sync' | 'async' | 'auto';
+  fetchPriority?: 'high' | 'low' | 'auto';
 }
 
 export function SafeImage({
@@ -13,6 +16,9 @@ export function SafeImage({
   alt,
   className = '',
   fallbackTitle = 'JPA Eventos BA · Salvador',
+  loading = 'lazy',
+  decoding = 'async',
+  fetchPriority = 'auto',
 }: SafeImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -34,6 +40,9 @@ export function SafeImage({
     <img
       src={src}
       alt={alt}
+      loading={loading}
+      decoding={decoding}
+      fetchPriority={fetchPriority}
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}

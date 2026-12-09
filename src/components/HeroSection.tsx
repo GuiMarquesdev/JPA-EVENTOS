@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { type MouseEvent, useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   Maximize2,
@@ -20,7 +20,7 @@ import { CountUp } from './reactbits/CountUp';
 import { TiltedCard } from './reactbits/TiltedCard';
 import { Magnet } from './reactbits/Magnet';
 import { gsap } from '../lib/gsap';
-import type { PageView } from './Navbar';
+import { getRoutePath, type PageView } from '../config/routes';
 
 const HERO_SLIDES_STORAGE_KEY = 'jpa_hero_carousel_slides_v3';
 
@@ -1095,14 +1095,19 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
                   </Magnet>
 
                   <Magnet strength={0.12}>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('toolcraft')}
+                    <a
+                      href={getRoutePath('toolcraft')}
+                      onClick={(e: MouseEvent<HTMLAnchorElement>) => {
+                        if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                          e.preventDefault();
+                          onNavigate('toolcraft');
+                        }
+                      }}
                       className="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm sm:text-base font-semibold text-[#241f2e] bg-white border border-[#f3d9e6] hover:border-[#241f2e] rounded-[22px] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f58fc0]"
                     >
                       <SlidersHorizontal className="w-4 h-4 text-[#6ec6e3]" aria-hidden="true" />
                       Montar Minha Festa
-                    </button>
+                    </a>
                   </Magnet>
                 </div>
 
@@ -1151,14 +1156,19 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
 
               {/* Quiet Navigation & Social Access */}
               <div className="mt-6 pt-4 border-t border-[#f3d9e6] flex flex-wrap items-center justify-between gap-4 text-sm text-[#5c5868]">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('historia')}
+                <a
+                  href={getRoutePath('historia')}
+                  onClick={(e: MouseEvent<HTMLAnchorElement>) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                      e.preventDefault();
+                      onNavigate('historia');
+                    }
+                  }}
                   className="inline-flex items-center gap-1.5 font-semibold text-[#241f2e] hover:text-[#f26b9e] transition-colors cursor-pointer"
                 >
                   Conheça a história de mãe e filho por trás da JPA
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
+                </a>
 
                 <div className="flex items-center gap-4 text-xs font-medium text-[#8b8691]">
                   <a
@@ -1698,6 +1708,9 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
                       <SafeImage
                         src={currentSlide.src}
                         alt={currentSlide.alt}
+                        loading="eager"
+                        decoding="sync"
+                        fetchPriority="high"
                         className={`w-full h-full object-cover ${currentSlide.objectPosition}`}
                         fallbackTitle="JPA Eventos BA · Salvador, Bahia"
                       />

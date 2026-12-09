@@ -1,0 +1,6 @@
+# robots.txt — JPA Eventos BA
+User-agent: *
+Allow: /
+Allow: /llms.txt
+
+Sitemap: https://pja-eventos-salvador.vercel.app/sitemap.xml

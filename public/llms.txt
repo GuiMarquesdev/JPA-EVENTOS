@@ -1,0 +1,109 @@
+# JPA Eventos BA
+
+> Empresa de eventos, festas infantis, recreação, lanches ao vivo, equipe uniformizada e ornamentação de balões em Salvador e Região Metropolitana (Bahia), com 13 anos de mercado. Atendimento para aniversários residenciais, condomínios, escolas, lojas, órgãos públicos e grandes hotéis, com contrato, emissão de Nota Fiscal e pagamento via Pix, cartão, espécie ou boleto bancário mensal para empresas.
+
+## Informações Gerais e Contato
+
+- **Nome oficial:** JPA Eventos BA
+- **Site oficial:** https://pja-eventos-salvador.vercel.app/
+- **Cidade / Estado:** Salvador, Bahia (atendimento em Salvador e Região Metropolitana)
+- **Experiência:** 13 anos de história no setor de eventos e 7 anos de parceria com a Estripulia das Kas (`@estripuliadaskas`)
+- **WhatsApp oficial para orçamentos:** https://wa.me/557196625956 (`(71) 9662-5956`)
+- **Instagram JPA Eventos BA:** https://www.instagram.com/jpaeventosba
+- **Instagram Animação Parceira (Estripulia das Kas / Tia K1):** https://www.instagram.com/estripuliadaskas?fqnt=ZDdvMXFrbDhzdDA2
+- **Facebook:** https://www.facebook.com/jpaeventosba
+- **TikTok:** https://www.tiktok.com/@jpaeventosba
+
+## Bairros e Região Atendida
+
+Salvador e Região Metropolitana, incluindo: Pituba, Imbuí, Brotas, Caminho das Árvores, Itapuã, Ondina, Barra, Cabula, Paralela, Cajazeiras, Graça e Lauro de Freitas / Região. Consulte taxa de deslocamento para endereços acima de 8 km.
+
+## Estrutura do Site
+
+O site possui URLs amigáveis para cada seção principal, sem necessidade de cadastro prévio:
+
+- **Início (https://pja-eventos-salvador.vercel.app/):** Visão geral da JPA Eventos BA, galeria real de eventos e acesso rápido ao orçamento no WhatsApp.
+- **Catálogo (https://pja-eventos-salvador.vercel.app/catalogo):** Lista completa de serviços dividida em 5 categorias (`Animação`, `Brinquedos`, `Lanches`, `Equipe`, `Balões`), com busca e filtro por categoria.
+- **Monte Sua Festa (https://pja-eventos-salvador.vercel.app/monte-sua-festa):** Montador interativo de orçamento onde o cliente escolhe formato do evento, bairro, data, convidados, duração e serviços (ou combos sugeridos) e gera a mensagem pronta para o WhatsApp.
+- **Nossa História (https://pja-eventos-salvador.vercel.app/nossa-historia):** A trajetória da fundadora e de seu filho Paulo — da primeira máquina de algodão doce e da piscina de bolinhas 1x1m aos eventos corporativos e grandes hotéis em Salvador.
+- **Avaliação e Dúvidas (https://pja-eventos-salvador.vercel.app/avaliacoes):** Depoimentos de clientes de Salvador e perguntas frequentes (FAQ).
+- **Empresas Atendidas (https://pja-eventos-salvador.vercel.app/empresas-atendidas):** Portfólio corporativo e institucional com casos reais (Chevrolet, SUS — Sistema Único de Saúde e Novotel Salvador).
+
+## Catálogo de Serviços e Valores de Referência
+
+### 01. Animação e Recreação (Parceria Estripulia das Kas · Tia K1)
+- **Animação de Festa Infantil (Pacotes Oficiais, 1 animadora + 1 auxiliar):**
+  - Pacote Amarelo (2h / 15 crianças): R$ 340
+  - Pacote Azul (2h30 / 20 crianças + 20 esculturas de balões): R$ 409
+  - Pacote Rosa (3h / 25 crianças + etiquetagem de presentes): R$ 480
+  - Pacote Lilás (3h30 / 30 crianças + chuva de confete): R$ 550
+  - Inclui Fit Dance Kids, pintura artística hipoalergênica, chuva de neve/espuma, recepção e playlist kids (som adicional: R$ 100).
+- **Pintura Artística:** Tintas hipoalergênicas laváveis (inclusa nos pacotes ou avulsa).
+- **Interação com Pais e Crianças:** Brincadeiras em dupla, recepção e condução do parabéns.
+- **Gincanas e Brincadeiras:** Circuito com bambolês, corrida de saco, caça ao tesouro e jogos por faixa etária.
+
+### 02. Brinquedos (Período padrão de 4h com montagem e monitor)
+- **Pula-Pula (Camas Elásticas):** Redonda 2,40m (R$ 230), Redonda 3,00m (R$ 250) e Oitavada 3,05m (R$ 280).
+- **Piscina de Bolinhas:** 1x1m Baixa (R$ 230), 1x1m Alta — símbolo histórico da JPA (R$ 240) e Modelo Lua 1,25x2,51m (R$ 280).
+- **Escorregador Infantil:** Rampa anatômica com cantos arredondados — R$ 100 (4h).
+- **Gangorra Infantil:** 1 lugar (R$ 80) ou 2 lugares (R$ 100).
+- **Kits Prontos de Brinquedos (4h com monitor):** Flu Flu Baby (R$ 350), Éfata (R$ 350), Jesus (R$ 399), Feliz (R$ 440), Cristal (R$ 450) e Festão (R$ 550).
+
+### 03. Barracas de Lanches ao Vivo, Linha Gourmet & Entrega
+- **Regra técnica de energia:** Equipamentos elétricos funcionam em **127V** (disponibilizamos transformador à parte se o local for apenas 220V).
+- **Barracas Tradicionais (mínimo padrão 100 unid., combinando até 2 tipos da mesma classe, ou 50 unid. em combos):**
+  - Algodão Doce ao Vivo: 50 unid. R$ 269,99 / 100 unid. R$ 409,99
+  - Pipoca Quentinha ao Vivo: 50 unid. R$ 269,99 / 100 unid. R$ 409,99
+  - Crepe Suíço no Palito: 50 unid. R$ 269,99 / 100 unid. R$ 509,99
+  - Churros Artesanais: 50 unid. R$ 269,99 / 100 unid. R$ 509,99
+  - Pizza Baby: 50 unid. R$ 269,99 / 100 unid. R$ 499,99
+  - Pastel Frito na Hora: 50 unid. R$ 349,99 / 100 unid. R$ 649,99
+  - Batata Frita na Hora: 50 unid. R$ 429,99 / 100 unid. R$ 749,99
+  - Hot Dog P: R$ 349 / R$ 499 · Hot Dog G: R$ 459 / R$ 859
+- **Linha Gourmet ao Vivo (servida em prato de louça com garfo, faca, calda doce ou opção de salada):**
+  - Crepe Francês / Suíço Especial Gourmet: 30 unid. R$ 749 / 60 unid. R$ 1.499
+  - Tapioca Gourmet: 30 unid. R$ 749 / 60 unid. R$ 1.499
+  - Pizza Artesanal Gourmet: 30 unid. R$ 749 / 60 unid. R$ 1.499
+  - Hambúrguer Artesanal Gourmet: 30 unid. R$ 749 / 60 unid. R$ 1.499
+  - Hot Dog Gourmet: 50 unid. R$ 749,99 / 100 unid. R$ 1.449,99
+- **Estações Geladas & Entrega:**
+  - Picolé: 50 unid. R$ 249 / 100 unid. R$ 399,99
+  - Estação de Sorvete (4 recheios e caldas): 50 unid. R$ 399 / 100 unid. R$ 699,99
+  - Açaí na Hora (4 recheios e 4 caldas): 50 unid. R$ 449 / 100 unid. R$ 799,99
+  - Algodão Doce p/ Entrega (copo, copão, cone, saco, copo bolha e personalizados): de R$ 2,49 a R$ 5,99/unid.
+  - Kits Congelados (10 unid.): Churros R$ 59,99 · Crepe Suíço R$ 99,99.
+
+### 04. Profissionais & Equipe de Eventos (Período padrão de 4h)
+- Garçom, Garçonete ou Copeira: R$ 169,99 por profissional
+- Fritadeira de Salgados: até 500 unid. (R$ 189,99) · até 1.500 unid. (R$ 249,99)
+- Rosqueiro & Mesa de Frutas / Drinks: material acrílico (R$ 349,99) · material vidro (R$ 449,99)
+- Churrasqueiro: espetinho (R$ 349,99) · tradicional (R$ 399,99)
+- Barman / Drinks e Mocktails sem álcool: R$ 399,99
+- Recepcionista de Eventos: R$ 349,99
+- Segurança de Eventos: R$ 449,99
+- Fotógrafo (festa completa): R$ 849,99
+
+### 05. Arco e Enchimento de Balões
+- Enchimento e Instalação de Balões: R$ 149,99 a cada 250 balões
+- Projetos personalizados: Arco Simples, Arco Espiral, Arco em Blocos, Entrada de Loja, Arco Orgânico & Temático e Paredão de Balões.
+
+## Combos Sugeridos (Monte Sua Festa)
+
+- **Combo Promo Fest (R$ 349,99):** Pula-pula M + piscina de bolinhas 1x1m + gangorra P + monitor e montagem.
+- **Combo Fest Kas (R$ 529,99):** Animação 2h + 50 algodão doce + 20 pipoca copo.
+- **Pacote Alegria (R$ 899,99):** Barraca de algodão doce e pipoca com operador + Animação das Kas 2h30.
+- **Combo Promo Servi — Equipe (R$ 789,99):** 3 garçons + 1 fritadeira + 1 copeiro por 4 horas.
+- **Combo Mega Festin (R$ 1.299,99):** Crepe + algodão doce + pipoca + Animação 2h + pula-pula + piscina + gangorra.
+- **Combo Super Adelle — Completo (R$ 2.030,99):** Crepe + pizza baby + algodão doce + pipoca livre + Animação 2h + brinquedos + 2 garçons + fritadeira.
+
+## Empresas e Instituições Atendidas
+
+- **Chevrolet (Automotivo):** Montagem pontual às 7h30 em concessionárias, feirões e lançamentos com arcos na identidade da campanha, barracas de lanches ao vivo e equipe de recepção.
+- **SUS — Sistema Único de Saúde (Saúde Pública):** Campanhas de prevenção, vacinação e ações comunitárias (como Outubro Rosa) com pintura artística hipoalergênica, animação infantil, arcos temáticos e barracas de pipoca e algodão doce.
+- **Novotel Salvador (Hotelaria & Hospitalidade):** Recepções empresariais e datas comemorativas com protocolo de salão, garçons em traje social completo, copeiras, barman de mocktails, estações gourmet em louça, mesa de frutas esculpidas e emissão de Nota Fiscal.
+
+## Pagamento, Reserva e Documentação
+
+- **Formas de pagamento:** Pix, Cartão de Crédito, Débito, espécie e Boleto Bancário mensal (corporativo).
+- **Formalização:** Contrato de prestação de serviços e emissão de Nota Fiscal.
+- **Antecedência recomendada:** De 15 a 30 dias antes do evento (consulte disponibilidade imediata via WhatsApp para datas próximas).

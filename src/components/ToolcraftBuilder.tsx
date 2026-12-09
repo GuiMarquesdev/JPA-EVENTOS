@@ -26,6 +26,7 @@ interface ToolcraftBuilderProps {
   onSetQuantity: (id: string, qty: number) => void;
   onApplyPreset: (itemIds: string[]) => void;
   onResetAll: () => void;
+  isStandalonePage?: boolean;
 }
 
 const BALLOON_PALETTES = [
@@ -62,7 +63,10 @@ export function ToolcraftBuilder({
   onSetQuantity,
   onApplyPreset,
   onResetAll,
+  isStandalonePage = false,
 }: ToolcraftBuilderProps) {
+  const HeadingTop = isStandalonePage ? 'h1' : 'h2';
+  const HeadingStep = isStandalonePage ? 'h2' : 'h3';
   const [clientName, setClientName] = useState('');
   const [clientPhone, setClientPhone] = useState('');
   const [eventType, setEventType] = useState('Aniversário Infantil');
@@ -209,9 +213,9 @@ export function ToolcraftBuilder({
             <p className="text-xs sm:text-sm font-medium text-[#f26b9e]">
               Toolcraft Interativa <span aria-hidden="true">·</span> Estúdio de Orçamento JPA
             </p>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#241f2e] text-balance">
+            <HeadingTop className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#241f2e] text-balance">
               Monte Sua Festa e gere o orçamento pronto para o WhatsApp
-            </h2>
+            </HeadingTop>
             <p className="mt-3 text-base text-[#5c5868] leading-relaxed">
               Combine brinquedos, barracas ao vivo, animação, equipe e balões ou comece por um
               roteiro pronto. O resumo já vai organizado com todas as informações do seu evento.
@@ -274,9 +278,9 @@ export function ToolcraftBuilder({
           <div className="lg:col-span-7 space-y-8">
             {/* Step 01: Dados do Evento */}
             <div className="bg-white border border-[#f3d9e6] rounded-[32px] p-5 sm:p-7">
-              <h3 className="font-display text-lg sm:text-xl font-bold text-[#241f2e]">
+              <HeadingStep className="font-display text-lg sm:text-xl font-bold text-[#241f2e]">
                 01. Dados básicos do seu evento em Salvador
-              </h3>
+              </HeadingStep>
 
               <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -418,9 +422,9 @@ export function ToolcraftBuilder({
 
             {/* Step 02: Seletor de Serviços por Categoria */}
             <div className="bg-white border border-[#f3d9e6] rounded-[32px] p-5 sm:p-7">
-              <h3 className="font-display text-lg sm:text-xl font-bold text-[#241f2e]">
+              <HeadingStep className="font-display text-lg sm:text-xl font-bold text-[#241f2e]">
                 02. Escolha brinquedos, lanches, equipe e decoração
-              </h3>
+              </HeadingStep>
 
               {/* Category Segmented Control */}
               <div
@@ -573,9 +577,9 @@ export function ToolcraftBuilder({
             <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#f3d9e6]/20">
               <div>
                 <p className="text-xs font-medium text-[#f58fc0]">Roteiro da Sua Festa</p>
-                <h3 className="font-display text-xl font-bold text-white mt-0.5">
+                <HeadingStep className="font-display text-xl font-bold text-white mt-0.5">
                   Resumo para Orçamento
-                </h3>
+                </HeadingStep>
               </div>
               <span className="font-mono text-sm font-semibold text-[#f58fc0] tabular-nums">
                 {selectedItems.length} {selectedItems.length === 1 ? 'item' : 'itens'}

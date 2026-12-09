@@ -1,3 +1,4 @@
+import type { MouseEvent } from 'react';
 import { ArrowRight, CheckCircle2, FileCheck2, SlidersHorizontal } from 'lucide-react';
 import {
   BRAND_IMAGES,
@@ -11,7 +12,7 @@ import { SafeImage } from './SafeImage';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { SpotlightCard } from './reactbits/SpotlightCard';
 import { Magnet } from './reactbits/Magnet';
-import type { PageView } from './Navbar';
+import { getRoutePath, type PageView } from '../config/routes';
 
 interface CorporatePartnersSectionProps {
   onNavigate: (view: PageView) => void;
@@ -81,9 +82,12 @@ export function CorporatePartnersSection({
   onNavigate,
   isStandalonePage = false,
 }: CorporatePartnersSectionProps) {
-  const handleOpenCorporatePage = () => {
-    onNavigate('empresas');
-    window.scrollTo(0, 0);
+  const handleOpenCorporatePage = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+      e.preventDefault();
+      onNavigate('empresas');
+      window.scrollTo(0, 0);
+    }
   };
 
   if (!isStandalonePage) {
@@ -103,14 +107,14 @@ export function CorporatePartnersSection({
               </h2>
             </div>
 
-            <button
-              type="button"
+            <a
+              href={getRoutePath('empresas')}
               onClick={handleOpenCorporatePage}
               className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-[#241f2e] bg-white border border-[#f3d9e6] hover:border-[#241f2e] rounded-[16px] transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start lg:self-auto"
             >
               Ver página de empresas atendidas
               <ArrowRight className="w-4 h-4 text-[#f26b9e]" aria-hidden="true" />
-            </button>
+            </a>
           </div>
 
           <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -143,13 +147,13 @@ export function CorporatePartnersSection({
                   <span className="text-xs font-medium text-[#241f2e]">
                     {partner.highlightMetric}
                   </span>
-                  <button
-                    type="button"
+                  <a
+                    href={getRoutePath('empresas')}
                     onClick={handleOpenCorporatePage}
                     className="text-xs font-semibold text-[#f26b9e] hover:text-[#241f2e] transition-colors whitespace-nowrap cursor-pointer"
                   >
                     Ver detalhes
-                  </button>
+                  </a>
                 </div>
               </SpotlightCard>
             ))}
@@ -399,14 +403,19 @@ export function CorporatePartnersSection({
               <WhatsAppIcon className="w-4 h-4" />
               Pedir Orçamento Corporativo
             </a>
-            <button
-              type="button"
-              onClick={() => onNavigate('toolcraft')}
+            <a
+              href={getRoutePath('toolcraft')}
+              onClick={(e: MouseEvent<HTMLAnchorElement>) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                  e.preventDefault();
+                  onNavigate('toolcraft');
+                }
+              }}
               className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-[#241f2e] bg-[#fffbfa] hover:bg-white rounded-[22px] transition-colors whitespace-nowrap cursor-pointer"
             >
               <SlidersHorizontal className="w-4 h-4 text-[#6ec6e3]" aria-hidden="true" />
               Montar Evento
-            </button>
+            </a>
           </div>
         </div>
       </div>

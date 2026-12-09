@@ -9,14 +9,30 @@ async function navigateViaMenu(page: Page, labelRegex: RegExp, isMobile: boolean
       await openBtn.click();
     }
     const mobileDrawer = page.locator('header > div').nth(1);
-    await mobileDrawer.getByRole('button', { name: labelRegex }).click();
+    await mobileDrawer.getByRole('link', { name: labelRegex }).click();
     return;
   }
 
   await page
     .getByRole('navigation', { name: 'Navegação principal' })
-    .getByRole('button', { name: labelRegex })
+    .getByRole('link', { name: labelRegex })
     .click();
+}
+
+async function assertHeadingHierarchy(page: Page) {
+  const h1Count = await page.locator('h1').count();
+  expect(h1Count, `Esperado exatamente 1 <h1> por página, encontrado ${h1Count}`).toBe(1);
+
+  const levels = await page
+    .locator('main h1, main h2, main h3, main h4, main h5, main h6')
+    .evaluateAll((els) => els.map((el) => Number(el.tagName.slice(1))));
+  expect(levels[0]).toBe(1);
+  for (let i = 1; i < levels.length; i++) {
+    expect(
+      levels[i] - levels[i - 1],
+      `Hierarquia pulou nível: h${levels[i - 1]} -> h${levels[i]}`
+    ).toBeLessThanOrEqual(1);
+  }
 }
 
 test.describe('JPA Eventos BA — Validação Completa de Produção', () => {
@@ -47,18 +63,18 @@ test.describe('JPA Eventos BA — Validação Completa de Produção', () => {
       ? page.getByRole('button', { name: 'Abrir menu' })
       : page
           .getByRole('navigation', { name: 'Navegação principal' })
-          .getByRole('button', { name: 'Monte Sua Festa' });
+          .getByRole('link', { name: 'Monte Sua Festa' });
     await expect(menuLabel).toBeVisible();
     if (!isMobile) {
       await expect(menuLabel).toHaveText('Monte Sua Festa');
     }
 
-    // Verifica ordem exata do menu no desktop e ausência de quebra de linha
+    // Verifica ordem exata do menu no desktop, hrefs internos e ausência de quebra de linha
     if (!isMobile) {
-      const navButtons = page
+      const navLinks = page
         .getByRole('navigation', { name: 'Navegação principal' })
-        .locator('button');
-      await expect(navButtons).toHaveText([
+        .locator('a');
+      await expect(navLinks).toHaveText([
         'Início',
         'Catálogo',
         'Monte Sua Festa',
@@ -67,17 +83,25 @@ test.describe('JPA Eventos BA — Validação Completa de Produção', () => {
         'Empresas Atendidas',
       ]);
 
-      const boxes = await navButtons.evaluateAll((els) =>
+      const boxes = await navLinks.evaluateAll((els) =>
         els.map((el) => {
           const rect = el.getBoundingClientRect();
-          return { text: el.textContent?.trim(), height: rect.height, right: rect.right };
+          return {
+            text: el.textContent?.trim(),
+            href: el.getAttribute('href'),
+            height: rect.height,
+            right: rect.right,
+          };
         })
       );
       for (const box of boxes) {
-        expect(box.height, `Botão "${box.text}" quebrou linha`).toBeLessThan(38);
-        expect(box.right, `Botão "${box.text}" saiu da tela`).toBeLessThanOrEqual(1440);
+        expect(box.href?.startsWith('/'), `Link interno sem slug válido: ${box.href}`).toBe(true);
+        expect(box.height, `Link "${box.text}" quebrou linha`).toBeLessThan(38);
+        expect(box.right, `Link "${box.text}" saiu da tela`).toBeLessThanOrEqual(1440);
       }
     }
+
+    await assertHeadingHierarchy(page);
 
     // Verifica se as animações dos personagens do Hero aparecem também no mobile
     const heroStage = page.locator('main > section').first();
@@ -90,12 +114,28 @@ test.describe('JPA Eventos BA — Validação Completa de Produção', () => {
     );
     expect(hasOverflow, 'Overflow horizontal detectado').toBe(false);
 
-    // Confere todas as imagens visíveis carregadas sem erro
+    // Garante prioridade LCP na imagem principal do Hero
+    const heroImg = heroStage.locator('img').last();
+    await expect(heroImg).toHaveAttribute('loading', 'eager');
+    await expect(heroImg).toHaveAttribute('fetchpriority', 'high');
+
+    // Rola toda a página para acionar loading="lazy" e confere todas as imagens sem erro e com alt descritivo
+    await page.evaluate(async () => {
+      const total = document.body.scrollHeight;
+      for (let y = 0; y <= total; y += 600) {
+        window.scrollTo(0, y);
+        await new Promise((r) => setTimeout(r, 90));
+      }
+      window.scrollTo(0, 0);
+    });
+    await page.waitForTimeout(350);
+
     const imageStatuses = await page.locator('img:visible').evaluateAll((imgs) =>
       imgs.map((img) => {
         const el = img as HTMLImageElement;
         return {
           src: el.getAttribute('src') || '',
+          alt: (el.getAttribute('alt') || '').trim(),
           complete: el.complete,
           naturalWidth: el.naturalWidth,
         };
@@ -103,7 +143,13 @@ test.describe('JPA Eventos BA — Validação Completa de Produção', () => {
     );
     expect(imageStatuses.length).toBeGreaterThan(5);
     for (const img of imageStatuses) {
-      expect(img.complete && img.naturalWidth > 0, `Imagem quebrada: ${img.src}`).toBe(true);
+      expect(img.alt.length, `Imagem sem alt: ${img.src}`).toBeGreaterThan(5);
+      if (img.complete) {
+        expect(img.naturalWidth, `Imagem quebrada: ${img.src}`).toBeGreaterThan(0);
+      } else {
+        const res = await page.request.get(img.src);
+        expect(res.status(), `Asset de imagem inacessível: ${img.src}`).toBe(200);
+      }
     }
 
     // Confere que todos os links do WhatsApp apontam para o número oficial
@@ -114,6 +160,42 @@ test.describe('JPA Eventos BA — Validação Completa de Produção', () => {
     for (const href of whatsappHrefs) {
       expect(href.startsWith(OFFICIAL_WHATSAPP_PREFIX), `Número inesperado: ${href}`).toBe(true);
     }
+
+    const llmsResponse = await page.request.get('/llms.txt');
+    expect(llmsResponse.status()).toBe(200);
+    const llmsContent = await llmsResponse.text();
+    expect(llmsContent).toContain('# JPA Eventos BA');
+    expect(llmsContent).toContain('https://wa.me/557196625956');
+
+    const robotsResponse = await page.request.get('/robots.txt');
+    expect(robotsResponse.status()).toBe(200);
+    const robotsContent = await robotsResponse.text();
+    expect(robotsContent).toContain('User-agent: *');
+    expect(robotsContent).toContain('Allow: /');
+    expect(robotsContent).toContain('Sitemap: https://pja-eventos-salvador.vercel.app/sitemap.xml');
+
+    const sitemapResponse = await page.request.get('/sitemap.xml');
+    expect(sitemapResponse.status()).toBe(200);
+    const sitemapContent = await sitemapResponse.text();
+    expect(sitemapContent).toContain('<loc>https://pja-eventos-salvador.vercel.app/</loc>');
+    expect(sitemapContent).toContain('<loc>https://pja-eventos-salvador.vercel.app/catalogo</loc>');
+    expect(sitemapContent).toContain('<loc>https://pja-eventos-salvador.vercel.app/monte-sua-festa</loc>');
+    expect(sitemapContent).toContain('<loc>https://pja-eventos-salvador.vercel.app/empresas-atendidas</loc>');
+
+    // Verifica metadados SEO e Schema.org JSON-LD válidos
+    const pageTitle = await page.title();
+    expect(pageTitle.length).toBeGreaterThanOrEqual(30);
+    expect(pageTitle.length).toBeLessThanOrEqual(60);
+    const metaDesc = await page.locator('meta[name="description"]').getAttribute('content');
+    expect(metaDesc?.length ?? 0).toBeGreaterThanOrEqual(120);
+    expect(metaDesc?.length ?? 0).toBeLessThanOrEqual(160);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      'https://pja-eventos-salvador.vercel.app/'
+    );
+    const jsonLdRaw = await page.locator('script[type="application/ld+json"]').textContent();
+    const jsonLd = JSON.parse(jsonLdRaw || '{}');
+    expect(Array.isArray(jsonLd['@graph'])).toBe(true);
 
     expect(failedAssets).toEqual([]);
     expect(runtimeErrors).toEqual([]);
@@ -127,6 +209,12 @@ test.describe('JPA Eventos BA — Validação Completa de Produção', () => {
 
     // 1. Empresas Atendidas
     await navigateViaMenu(page, /Empresas Atendidas/i, isMobile);
+    await expect(page).toHaveURL(/\/empresas-atendidas$/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      'https://pja-eventos-salvador.vercel.app/empresas-atendidas'
+    );
+    await assertHeadingHierarchy(page);
     const empresasSection = page.locator('#empresas-parceiras');
     await expect(empresasSection).toBeVisible();
     await expect(empresasSection.getByRole('heading', { name: 'Chevrolet' })).toBeVisible();
@@ -144,21 +232,28 @@ test.describe('JPA Eventos BA — Validação Completa de Produção', () => {
 
     // 2. Nossa História
     await navigateViaMenu(page, /Nossa História/i, isMobile);
+    await expect(page).toHaveURL(/\/nossa-historia$/);
+    await assertHeadingHierarchy(page);
     await expect(page.locator('#historia')).toBeVisible();
     await expect(page.getByText('Estripulia das Kas: animação que transforma a festa!')).toBeVisible();
 
     // 3. Avaliação e FAQ
     await navigateViaMenu(page, /Avaliação/i, isMobile);
+    await expect(page).toHaveURL(/\/avaliacoes$/);
+    await assertHeadingHierarchy(page);
     await expect(page.locator('#avaliacoes')).toBeVisible();
     await expect(page.locator('#duvidas')).toBeVisible();
 
     // 4. Catálogo standalone
     await navigateViaMenu(page, /Catálogo/i, isMobile);
+    await expect(page).toHaveURL(/\/catalogo$/);
+    await assertHeadingHierarchy(page);
     await expect(page.locator('#catalogo')).toBeVisible();
-    await expect(page.getByRole('button', { name: /Voltar para a página inicial/i })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Voltar para a página inicial/i })).toBeVisible();
 
     // Voltar para início
-    await page.getByRole('button', { name: /Voltar para a página inicial/i }).click();
+    await page.getByRole('link', { name: /Voltar para a página inicial/i }).click();
+    await expect(page).toHaveURL(/\/$/);
     await expect(page.locator('h1')).toContainText('Festas feitas com raiz');
   });
 
@@ -216,7 +311,7 @@ test.describe('JPA Eventos BA — Validação Completa de Produção', () => {
     const firstIncludeBtn = catalog.getByRole('button', { name: 'Incluir' }).first();
     await firstIncludeBtn.click();
     await expect(catalog.getByRole('button', { name: 'No roteiro' }).first()).toBeVisible();
-    await expect(catalog.getByRole('button', { name: /Ver Roteiro \(1\)/i })).toBeVisible();
+    await expect(catalog.getByRole('link', { name: /Ver Roteiro \(1\)/i })).toBeVisible();
   });
 
   test('Monte Sua Festa: presets, validação de campos, balões, geração de orçamento e limpeza', async ({

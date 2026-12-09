@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { type MouseEvent, useEffect, useRef } from 'react';
 import { ExternalLink, HeartHandshake, Music, Palette, SlidersHorizontal, Sparkles, Users } from 'lucide-react';
 import { BRAND_IMAGES, SOCIAL_LINKS, STORY_CHAPTERS } from '../data/jpaData';
 import { SafeImage } from './SafeImage';
@@ -7,15 +7,18 @@ import { TiltedCard } from './reactbits/TiltedCard';
 import { SpotlightCard } from './reactbits/SpotlightCard';
 import { Magnet } from './reactbits/Magnet';
 import { gsap } from '../lib/gsap';
-import type { PageView } from './Navbar';
+import { getRoutePath, type PageView } from '../config/routes';
 
 interface StorySectionProps {
   onNavigate: (view: PageView) => void;
+  isStandalonePage?: boolean;
 }
 
-export function StorySection({ onNavigate }: StorySectionProps) {
+export function StorySection({ onNavigate, isStandalonePage = false }: StorySectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const storyParallaxRef = useRef<HTMLDivElement>(null);
+  const HeadingTop = isStandalonePage ? 'h1' : 'h2';
+  const HeadingSub = isStandalonePage ? 'h2' : 'h3';
 
   useEffect(() => {
     const mm = gsap.matchMedia();
@@ -103,9 +106,9 @@ export function StorySection({ onNavigate }: StorySectionProps) {
                 Nossa História <span aria-hidden="true">·</span> 13 anos de resistência e alegria em Salvador
               </p>
 
-              <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight leading-[1.1] text-white text-balance">
+              <HeadingTop className="mt-3 font-display text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight leading-[1.1] text-white text-balance">
                 “Viver de festa é um desafio todo santo dia — e cada sorriso faz valer a pena.”
-              </h2>
+              </HeadingTop>
 
               <p className="mt-5 text-base sm:text-lg text-[#f3d9e6] leading-relaxed">
                 Por trás da JPA Eventos BA existe uma história real de coragem: a de uma mãe preta,
@@ -178,9 +181,9 @@ export function StorySection({ onNavigate }: StorySectionProps) {
               <p className="text-xs sm:text-sm font-medium text-[#f58fc0] tracking-wide">
                 Parceria Oficial desde 2019 <span aria-hidden="true">·</span> @estripuliadaskas
               </p>
-              <h3 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-white leading-tight">
+              <HeadingSub className="mt-2 font-display text-2xl sm:text-3xl font-bold text-white leading-tight">
                 Estripulia das Kas: animação que transforma a festa!
-              </h3>
+              </HeadingSub>
               <p className="mt-3 text-sm sm:text-base text-[#f3d9e6] leading-relaxed">
                 Liderada pela animadora Tia K1 em Salvador, a equipe de animadores, atores e
                 recreadores da Estripulia das Kas caminha lado a lado com a JPA Eventos BA há sete
@@ -239,14 +242,19 @@ export function StorySection({ onNavigate }: StorySectionProps) {
                   Ver @estripuliadaskas no Instagram
                   <ExternalLink className="w-4 h-4" aria-hidden="true" />
                 </a>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('toolcraft')}
+                <a
+                  href={getRoutePath('toolcraft')}
+                  onClick={(e: MouseEvent<HTMLAnchorElement>) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                      e.preventDefault();
+                      onNavigate('toolcraft');
+                    }
+                  }}
                   className="inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold text-white bg-[#241f2e] border border-[#f3d9e6]/25 hover:border-[#6ec6e3] rounded-[22px] transition-colors cursor-pointer"
                 >
                   <SlidersHorizontal className="w-4 h-4 text-[#6ec6e3]" aria-hidden="true" />
                   Incluir na Minha Festa
-                </button>
+                </a>
               </div>
             </div>
 
@@ -316,9 +324,9 @@ export function StorySection({ onNavigate }: StorySectionProps) {
                     <p className="text-xs font-medium text-[#f58fc0]">
                       {chapter.index} <span aria-hidden="true">·</span> {chapter.period}
                     </p>
-                    <h3 className="mt-2 font-display text-xl font-bold text-white leading-snug">
+                    <HeadingSub className="mt-2 font-display text-xl font-bold text-white leading-snug">
                       {chapter.title}
-                    </h3>
+                    </HeadingSub>
                     <p className="mt-3 text-sm sm:text-base text-[#f3d9e6] leading-relaxed">
                       {chapter.body}
                     </p>
@@ -334,9 +342,9 @@ export function StorySection({ onNavigate }: StorySectionProps) {
           <div className="flex items-start gap-4 max-w-2xl">
             <HeartHandshake className="w-7 h-7 text-[#f58fc0] shrink-0 mt-0.5" aria-hidden="true" />
             <div>
-              <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
+              <HeadingSub className="font-display text-xl sm:text-2xl font-bold text-white">
                 Quando você contrata a JPA Eventos BA, você apoia uma história real da nossa cidade
-              </h3>
+              </HeadingSub>
               <p className="mt-1.5 text-sm sm:text-base text-[#f3d9e6]">
                 Atendemos desde aniversários íntimos em casa até empresas, vereadores e grandes
                 hotéis de Salvador — sempre com o mesmo respeito e dedicação do primeiro dia.
@@ -356,14 +364,19 @@ export function StorySection({ onNavigate }: StorySectionProps) {
                 Falar Conosco e Pedir Orçamento
               </a>
             </Magnet>
-            <button
-              type="button"
-              onClick={() => onNavigate('toolcraft')}
+            <a
+              href={getRoutePath('toolcraft')}
+              onClick={(e: MouseEvent<HTMLAnchorElement>) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                  e.preventDefault();
+                  onNavigate('toolcraft');
+                }
+              }}
               className="inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold text-[#241f2e] bg-[#fffbfa] hover:bg-white rounded-[22px] transition-colors whitespace-nowrap cursor-pointer"
             >
               <SlidersHorizontal className="w-4 h-4 text-[#6ec6e3]" aria-hidden="true" />
               Monte Sua Festa
-            </button>
+            </a>
           </div>
         </div>
       </div>

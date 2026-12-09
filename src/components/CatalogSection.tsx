@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { type MouseEvent, useEffect, useMemo, useState } from 'react';
 import { Check, ChevronLeft, ChevronRight, ExternalLink, Maximize2, Plus, Search, SlidersHorizontal } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
@@ -12,7 +12,7 @@ import { SafeImage } from './SafeImage';
 import { ImageLightbox } from './ImageLightbox';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { SpotlightCard } from './reactbits/SpotlightCard';
-import type { PageView } from './Navbar';
+import { getRoutePath, type PageView } from '../config/routes';
 
 interface CatalogSectionProps {
   selectedIds: string[];
@@ -57,6 +57,9 @@ export function CatalogSection({
     return SERVICE_CATEGORIES.filter((cat) => cat.id === activeCategory);
   }, [activeCategory, filteredItems]);
 
+  const HeadingTop = isStandalonePage ? 'h1' : 'h2';
+  const HeadingSub = isStandalonePage ? 'h2' : 'h3';
+
   return (
     <section
       id="catalogo"
@@ -69,9 +72,9 @@ export function CatalogSection({
             <p className="text-xs sm:text-sm font-medium text-[#8b8691]">
               Catálogo Completo <span aria-hidden="true">·</span> Orçamento direto por item no WhatsApp
             </p>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#241f2e] text-balance">
+            <HeadingTop className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#241f2e] text-balance">
               Tudo o que sua festa precisa em um só lugar
-            </h2>
+            </HeadingTop>
             <p className="mt-3 text-base text-[#5c5868] leading-relaxed">
               Cada serviço e produto abaixo conta com botão direto para orçamento imediato no
               WhatsApp, ou você pode ir adicionando ao seu roteiro personalizado.
@@ -89,14 +92,19 @@ export function CatalogSection({
               Orçamento Geral no WhatsApp
             </a>
             {selectedIds.length > 0 && (
-              <button
-                type="button"
-                onClick={() => onNavigate('toolcraft')}
+              <a
+                href={getRoutePath('toolcraft')}
+                onClick={(e: MouseEvent<HTMLAnchorElement>) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    onNavigate('toolcraft');
+                  }
+                }}
                 className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-[#241f2e] bg-white border border-[#f3d9e6] hover:border-[#241f2e] rounded-[12px] transition-colors whitespace-nowrap cursor-pointer"
               >
                 <SlidersHorizontal className="w-4 h-4 text-[#6ec6e3]" aria-hidden="true" />
                 Ver Roteiro ({selectedIds.length})
-              </button>
+              </a>
             )}
           </div>
         </div>
@@ -178,9 +186,9 @@ export function CatalogSection({
               <p className="text-xs font-medium text-[#f26b9e]">
                 {activeCategoryMeta.index}. {activeCategoryMeta.label}
               </p>
-              <h3 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#241f2e]">
+              <HeadingSub className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#241f2e]">
                 {activeCategoryMeta.headline}
-              </h3>
+              </HeadingSub>
               <p className="mt-3 text-sm sm:text-base text-[#5c5868] leading-relaxed">
                 {activeCategoryMeta.description}
               </p>
@@ -246,9 +254,9 @@ export function CatalogSection({
                   {activeCategory === 'all' && (
                     <div className="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-[#f3d9e6]">
                       <div className="max-w-2xl">
-                        <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#241f2e]">
+                        <HeadingSub className="font-display text-2xl sm:text-3xl font-bold text-[#241f2e]">
                           {cat.index}. {cat.label}
-                        </h3>
+                        </HeadingSub>
                         <p className="mt-1.5 text-sm sm:text-base text-[#5c5868]">
                           {cat.description}
                         </p>
@@ -284,6 +292,7 @@ export function CatalogSection({
                           categoryLabel={cat.label}
                           isSelected={selectedIds.includes(item.id)}
                           onToggle={() => onToggleItem(item.id)}
+                          isStandalonePage={isStandalonePage}
                         />
                       ))}
                     </div>
@@ -308,6 +317,7 @@ export function CatalogSection({
                                 categoryLabel={cat.label}
                                 isSelected={selectedIds.includes(item.id)}
                                 onToggle={() => onToggleItem(item.id)}
+                                isStandalonePage={isStandalonePage}
                               />
                             ))}
                           </div>
@@ -323,6 +333,7 @@ export function CatalogSection({
                             categoryLabel={cat.label}
                             isSelected={selectedIds.includes(item.id)}
                             onToggle={() => onToggleItem(item.id)}
+                            isStandalonePage={isStandalonePage}
                           />
                         ))}
                       </div>
@@ -338,21 +349,26 @@ export function CatalogSection({
         {isStandalonePage && (
           <div className="mt-14 p-6 sm:p-8 bg-white border border-[#f3d9e6] rounded-[32px] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
-              <h3 className="font-display text-2xl font-bold text-[#241f2e]">
+              <HeadingSub className="font-display text-2xl font-bold text-[#241f2e]">
                 Quer combinar vários itens em um único pacote?
-              </h3>
+              </HeadingSub>
               <p className="mt-1.5 text-sm sm:text-base text-[#5c5868]">
                 Use o nosso estúdio interativo Monte Sua Festa ou envie sua lista direta pelo WhatsApp.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
-              <button
-                type="button"
-                onClick={() => onNavigate('toolcraft')}
+              <a
+                href={getRoutePath('toolcraft')}
+                onClick={(e: MouseEvent<HTMLAnchorElement>) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    onNavigate('toolcraft');
+                  }
+                }}
                 className="px-5 py-3 text-sm font-semibold text-[#241f2e] bg-[#fffbfa] border border-[#f3d9e6] hover:border-[#241f2e] rounded-[22px] transition-colors cursor-pointer"
               >
                 Abrir Monte Sua Festa
-              </button>
+              </a>
               <a
                 href={SOCIAL_LINKS.whatsapp}
                 target="_blank"
@@ -375,6 +391,7 @@ interface ServiceProductCardProps {
   categoryLabel: string;
   isSelected: boolean;
   onToggle: () => void;
+  isStandalonePage?: boolean;
 }
 
 function ServiceProductCard({
@@ -382,8 +399,10 @@ function ServiceProductCard({
   categoryLabel,
   isSelected,
   onToggle,
+  isStandalonePage = false,
 }: ServiceProductCardProps) {
   const hasImages = Boolean(item.images && item.images.length > 0);
+  const HeadingCard = isStandalonePage ? 'h3' : 'h4';
 
   return (
     <SpotlightCard
@@ -412,9 +431,9 @@ function ServiceProductCard({
             {item.subtitle}
           </p>
 
-          <h4 className="mt-2 font-display text-lg sm:text-xl font-bold text-[#241f2e] leading-snug">
+          <HeadingCard className="mt-2 font-display text-lg sm:text-xl font-bold text-[#241f2e] leading-snug">
             {item.name}
-          </h4>
+          </HeadingCard>
 
           {item.priceInfo && (
             <p className="mt-1.5 text-xs font-semibold text-[#f26b9e] leading-snug">

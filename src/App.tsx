@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
-import { Navbar, type PageView } from './components/Navbar';
+import { Navbar } from './components/Navbar';
 import { ServiceMarquee } from './components/ServiceMarquee';
 import { WhatsAppIcon } from './components/WhatsAppIcon';
 import { HeroSection } from './components/HeroSection';
@@ -14,10 +14,61 @@ import { SocialAndFooter } from './components/SocialAndFooter';
 import { ClickSpark } from './components/reactbits/ClickSpark';
 import { SmoothScroll } from './components/SmoothScroll';
 import { SOCIAL_LINKS } from './data/jpaData';
+import {
+  ROUTES_META,
+  getRoutePath,
+  getViewFromPathname,
+  type PageView,
+} from './config/routes';
+
+function syncDocumentSeoMeta(view: PageView) {
+  const meta = ROUTES_META[view];
+  document.title = meta.title;
+
+  const setMeta = (selector: string, attr: 'content' | 'href', value: string) => {
+    const el = document.querySelector(selector);
+    if (el) {
+      el.setAttribute(attr, value);
+    }
+  };
+
+  setMeta('meta[name="description"]', 'content', meta.description);
+  setMeta('meta[property="og:title"]', 'content', meta.title);
+  setMeta('meta[property="og:description"]', 'content', meta.description);
+  setMeta('meta[property="og:url"]', 'content', meta.canonicalUrl);
+  setMeta('meta[name="twitter:title"]', 'content', meta.title);
+  setMeta('meta[name="twitter:description"]', 'content', meta.description);
+  setMeta('link[rel="canonical"]', 'href', meta.canonicalUrl);
+}
 
 export default function App() {
-  const [activeView, setActiveView] = useState<PageView>('inicio');
+  const [activeView, setActiveView] = useState<PageView>(() =>
+    typeof window !== 'undefined' ? getViewFromPathname(window.location.pathname) : 'inicio'
+  );
   const [selectedQuantities, setSelectedQuantities] = useState<Record<string, number>>({});
+
+  useEffect(() => {
+    syncDocumentSeoMeta(activeView);
+  }, [activeView]);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setActiveView(getViewFromPathname(window.location.pathname));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const handleSelectView = useCallback((view: PageView) => {
+    const targetPath = getRoutePath(view);
+    if (typeof window !== 'undefined' && window.location.pathname !== targetPath) {
+      window.history.pushState(null, '', targetPath);
+    }
+    setActiveView(view);
+    if (typeof window !== 'undefined') {
+      window.scrollTo(0, 0);
+    }
+  }, []);
 
   const selectedIds = useMemo(
     () => Object.keys(selectedQuantities).filter((id) => (selectedQuantities[id] ?? 0) > 0),
@@ -66,7 +117,7 @@ export default function App() {
       <ClickSpark />
       <Navbar
         activeView={activeView}
-        onSelectView={setActiveView}
+        onSelectView={handleSelectView}
         selectedCount={selectedIds.length}
       />
       <ServiceMarquee />
@@ -75,14 +126,19 @@ export default function App() {
         {activeView !== 'inicio' && (
           <div className="bg-white border-b border-[#f3d9e6]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
-              <button
-                type="button"
-                onClick={() => setActiveView('inicio')}
+              <a
+                href={getRoutePath('inicio')}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    handleSelectView('inicio');
+                  }
+                }}
                 className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#5c5868] hover:text-[#241f2e] transition-colors cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                 Voltar para a página inicial
-              </button>
+              </a>
 
               <a
                 href={SOCIAL_LINKS.whatsapp}
@@ -99,18 +155,18 @@ export default function App() {
 
         {activeView === 'inicio' && (
           <>
-            <HeroSection onNavigate={setActiveView} />
+            <HeroSection onNavigate={handleSelectView} />
             <GalleryStrip />
             <CatalogSection
               selectedIds={selectedIds}
               onToggleItem={handleToggleItem}
-              onNavigate={setActiveView}
+              onNavigate={handleSelectView}
             />
-            <StorySection onNavigate={setActiveView} />
-            <CorporatePartnersSection onNavigate={setActiveView} />
+            <StorySection onNavigate={handleSelectView} />
+            <CorporatePartnersSection onNavigate={handleSelectView} />
             <ReviewsAndFaqSection />
             <ToolcraftBuilder
-              selectedQuantities={selectedQuantities}
+              selectedQuantities={selectedIds.length > 0 ? selectedQuantities : selectedQuantities}
               onSetQuantity={handleSetQuantity}
               onApplyPreset={handleApplyPreset}
               onResetAll={handleResetAll}
@@ -122,18 +178,20 @@ export default function App() {
           <CatalogSection
             selectedIds={selectedIds}
             onToggleItem={handleToggleItem}
-            onNavigate={setActiveView}
+            onNavigate={handleSelectView}
             isStandalonePage
           />
         )}
 
         {activeView === 'empresas' && (
-          <CorporatePartnersSection onNavigate={setActiveView} isStandalonePage />
+          <CorporatePartnersSection onNavigate={handleSelectView} isStandalonePage />
         )}
 
-        {activeView === 'historia' && <StorySection onNavigate={setActiveView} />}
+        {activeView === 'historia' && (
+          <StorySection onNavigate={handleSelectView} isStandalonePage />
+        )}
 
-        {activeView === 'avaliacoes' && <ReviewsAndFaqSection />}
+        {activeView === 'avaliacoes' && <ReviewsAndFaqSection isStandalonePage />}
 
         {activeView === 'toolcraft' && (
           <ToolcraftBuilder
@@ -141,11 +199,13 @@ export default function App() {
             onSetQuantity={handleSetQuantity}
             onApplyPreset={handleApplyPreset}
             onResetAll={handleResetAll}
+            isStandalonePage
           />
         )}
       </main>
 
-      <SocialAndFooter onNavigate={setActiveView} />
+      <SocialAndFooter onNavigate={handleSelectView} />
     </div>
   );
 }
+

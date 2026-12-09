@@ -6,10 +6,15 @@ import { CountUp } from './reactbits/CountUp';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { gsap } from '../lib/gsap';
 
-export function ReviewsAndFaqSection() {
+interface ReviewsAndFaqSectionProps {
+  isStandalonePage?: boolean;
+}
+
+export function ReviewsAndFaqSection({ isStandalonePage = false }: ReviewsAndFaqSectionProps) {
   const reviewsSectionRef = useRef<HTMLElement>(null);
   const [openFaqId, setOpenFaqId] = useState<string>(FAQ_ITEMS[0].id);
   const [faqCategory, setFaqCategory] = useState<string>('Todas');
+  const HeadingTop = isStandalonePage ? 'h1' : 'h2';
 
   useEffect(() => {
     const mm = gsap.matchMedia();
@@ -60,9 +65,9 @@ export function ReviewsAndFaqSection() {
               <p className="text-xs sm:text-sm font-medium text-[#8b8691]">
                 Avaliações no Google <span aria-hidden="true">·</span> Clientes reais em Salvador, BA
               </p>
-              <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#241f2e] text-balance">
+              <HeadingTop className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#241f2e] text-balance">
                 O que as famílias e empresas de Salvador dizem sobre nós
-              </h2>
+              </HeadingTop>
               <p className="mt-3 text-base text-[#5c5868] leading-relaxed">
                 Selecionamos algumas das melhores avaliações 5 estrelas registradas no Google por
                 pais, mães, lojistas e organizadores que viveram um dia especial com a nossa equipe.

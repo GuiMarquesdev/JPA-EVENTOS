@@ -1,4 +1,4 @@
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, type MouseEvent, useState } from 'react';
 import {
   AlertCircle,
   Check,
@@ -14,7 +14,7 @@ import {
   openWhatsAppWithMessage,
 } from '../data/jpaData';
 import { WhatsAppIcon } from './WhatsAppIcon';
-import type { PageView } from './Navbar';
+import { getRoutePath, type PageView } from '../config/routes';
 
 interface SocialAndFooterProps {
   onNavigate: (view: PageView) => void;
@@ -31,7 +31,11 @@ export function SocialAndFooter({ onNavigate }: SocialAndFooterProps) {
   const [mensagemEnviada, setMensagemEnviada] = useState('');
   const [copiado, setCopiado] = useState(false);
 
-  const handleLink = (view: PageView) => {
+  const handleLink = (e: MouseEvent<HTMLAnchorElement>, view: PageView) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
     onNavigate(view);
     window.scrollTo(0, 0);
   };
@@ -411,48 +415,48 @@ export function SocialAndFooter({ onNavigate }: SocialAndFooterProps) {
         </div>
 
         <nav aria-label="Links do rodapé" className="flex flex-wrap items-center gap-5">
-          <button
-            type="button"
-            onClick={() => handleLink('inicio')}
+          <a
+            href={getRoutePath('inicio')}
+            onClick={(e) => handleLink(e, 'inicio')}
             className="hover:text-[#241f2e] transition-colors cursor-pointer"
           >
             Início
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLink('catalogo')}
+          </a>
+          <a
+            href={getRoutePath('catalogo')}
+            onClick={(e) => handleLink(e, 'catalogo')}
             className="hover:text-[#241f2e] transition-colors cursor-pointer"
           >
             Catálogo
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLink('empresas')}
+          </a>
+          <a
+            href={getRoutePath('empresas')}
+            onClick={(e) => handleLink(e, 'empresas')}
             className="hover:text-[#241f2e] transition-colors cursor-pointer"
           >
             Empresas
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLink('historia')}
+          </a>
+          <a
+            href={getRoutePath('historia')}
+            onClick={(e) => handleLink(e, 'historia')}
             className="hover:text-[#241f2e] transition-colors cursor-pointer"
           >
             Nossa História
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLink('avaliacoes')}
+          </a>
+          <a
+            href={getRoutePath('avaliacoes')}
+            onClick={(e) => handleLink(e, 'avaliacoes')}
             className="hover:text-[#241f2e] transition-colors cursor-pointer"
           >
             Avaliações e FAQ
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLink('toolcraft')}
+          </a>
+          <a
+            href={getRoutePath('toolcraft')}
+            onClick={(e) => handleLink(e, 'toolcraft')}
             className="hover:text-[#241f2e] transition-colors cursor-pointer"
           >
             Monte Sua Festa
-          </button>
+          </a>
           <a
             href={SOCIAL_LINKS.whatsapp}
             target="_blank"
